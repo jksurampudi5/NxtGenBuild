@@ -228,20 +228,6 @@
     }
   });
 
-  document.getElementById('markAllOkBtn').addEventListener('click', () => {
-    const sec = sections.find(s => s.id === activeSecId);
-    if (!sec) return;
-    sec.items.forEach(item => {
-      const existing = state.items[item.sno];
-      if (!existing || !existing.status || existing.status === 'NA') {
-        state.items[item.sno] = { status: 'OK', remarks: '', snagId: '', location: '', qcStatus: 'Pending' };
-      }
-    });
-    persist();
-    renderModalChecklist(sec);
-    refreshAll();
-  });
-
   document.getElementById('closeModalBtn').addEventListener('click', closeInspectionModal);
   document.getElementById('cancelModalBtn').addEventListener('click', closeInspectionModal);
   document.addEventListener('keydown', e => {
