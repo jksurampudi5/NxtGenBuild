@@ -20,12 +20,12 @@
     { sec: 'sec-12', short: '12. Final Cleaning',   x: 10.2, z:  5.8, w: 3.0, d: 2.8, type: 'final',    texType: 'tile',     baseHex: 0xdfe6ee }
   ];
 
-  const NEUTRAL_FLOOR = 0xe5e7eb;
+  const NEUTRAL_FLOOR = 0x334155;
   const STATUS_OVERRIDES = {
-    'in-progress': { floor: 0xfef3c7, edge: 0x2563eb },
-    'completed':   { floor: 0x86efac, edge: 0x15803d },
-    'editing':     { floor: 0xfde047, edge: 0xb45309 },
-    'active':      { floor: 0xfef9c3, edge: 0x2563eb }
+    'in-progress': { floor: 0xfde047, edge: 0x3b82f6 },
+    'completed':   { floor: 0x22c55e, edge: 0x4ade80 },
+    'editing':     { floor: 0xf59e0b, edge: 0xfbbf24 },
+    'active':      { floor: 0xfef08a, edge: 0x60a5fa }
   };
 
   let viewMode = '3d';
@@ -184,9 +184,9 @@
     concrete: createFloorTexture('concrete')
   };
 
-  // Three.js Scene Setup
+  // Three.js Scene Setup (Night Architectural Mode)
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0xe6ecf3);
+  scene.background = new THREE.Color(0x05080f);
 
   const camera = new THREE.PerspectiveCamera(36, Math.max(container.clientWidth, 300) / Math.max(container.clientHeight, 300), 0.1, 200);
   const DEFAULT_TARGET = new THREE.Vector3(0.8, 0, 0.4);
@@ -222,9 +222,9 @@
   camera.lookAt(DEFAULT_TARGET);
   controls.enabled = false;
 
-  // Architectural Daylight Setup
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x94a3b8, 0.68));
-  const sun = new THREE.DirectionalLight(0xfffdf7, 0.78);
+  // Night Architectural Lighting Setup
+  scene.add(new THREE.HemisphereLight(0xdbeafe, 0x0f172a, 0.48));
+  const sun = new THREE.DirectionalLight(0xf8fafc, 0.58);
   sun.position.set(16, 28, 18);
   sun.castShadow = true;
   sun.shadow.mapSize.width = 2048;
@@ -247,10 +247,10 @@
   activeLight.position.set(0, 2.8, 0);
   scene.add(activeLight);
 
-  // Exterior Concrete Foundation Slab & Structural Apron
+  // Exterior Concrete Foundation Slab & Structural Apron (Dark Night Slate)
   const apron = new THREE.Mesh(
     new THREE.BoxGeometry(25.2, 0.35, 16.8),
-    new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.9 })
+    new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.9 })
   );
   apron.position.set(0.8, -0.45, 0.4);
   apron.receiveShadow = true;
@@ -264,9 +264,9 @@
   plinth.receiveShadow = true;
   scene.add(plinth);
 
-  // Materials
-  const wallMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.65 });
-  const wallCapMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.5 });
+  // Materials (Night Architectural Palette)
+  const wallMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.65 });
+  const wallCapMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5 });
   const mullionMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.4, roughness: 0.4 });
   const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.34, roughness: 0.08, metalness: 0.1 });
   const chromeMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.8, roughness: 0.2 });
