@@ -140,8 +140,8 @@
           </div>
 
           ${isNok ? `
-          <div class="snag-details-box">
-            <input class="nok-comment-input" type="text" placeholder="Comment required: describe what needs to be fixed..." value="${escapeAttr(entry.remarks)}" data-field="remarks" data-sno="${item.sno}" />
+          <div class="snag-details-box ${entry.remarks?.trim() ? 'is-filled' : ''}">
+            <input class="nok-comment-input ${entry.remarks?.trim() ? 'is-filled' : ''}" type="text" placeholder="Comment required: describe what needs to be fixed..." value="${escapeAttr(entry.remarks)}" data-field="remarks" data-sno="${item.sno}" />
           </div>` : ''}
         </div>
       `;
@@ -173,6 +173,12 @@
     if (!sno || !field) return;
     if (!state.items[sno]) state.items[sno] = { status: '', remarks: '', snagId: '', location: '', qcStatus: 'Pending' };
     state.items[sno][field] = e.target.value;
+    if (field === 'remarks') {
+      const filled = e.target.value.trim().length > 0;
+      e.target.classList.toggle('is-filled', filled);
+      e.target.closest('.snag-details-box')?.classList.toggle('is-filled', filled);
+      if (filled) document.getElementById(`card-${sno}`)?.classList.remove('missing-highlight');
+    }
     persist();
   });
 

@@ -644,6 +644,11 @@ body {
   background: rgba(254, 226, 226, 0.45);
   backdrop-filter: blur(8px);
   border: 1px solid rgba(252, 165, 165, 0.8);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.snag-details-box.is-filled {
+  background: rgba(220, 252, 231, 0.52);
+  border-color: rgba(74, 222, 128, 0.85);
 }
 .nok-comment-input {
   width: 100%;
@@ -654,10 +659,17 @@ body {
   background: rgba(255, 255, 255, 0.95);
   margin-bottom: 0;
   outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 }
 .nok-comment-input:focus {
   border-color: #dc2626;
   box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.18);
+}
+.nok-comment-input.is-filled,
+.nok-comment-input.is-filled:focus {
+  border-color: #16a34a;
+  background: #f0fdf4;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
 }
 .snag-grid {
   display: grid;
