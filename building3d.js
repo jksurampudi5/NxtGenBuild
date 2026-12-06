@@ -55,7 +55,7 @@
 
       const text = document.createElementNS(svgNS, 'text');
       text.setAttribute('x', r.x);
-      text.setAttribute('y', r.z - 0.2);
+      text.setAttribute('y', r.z - 0.35);
       text.setAttribute('text-anchor', 'middle');
       text.setAttribute('class', 'room-2d-label');
       text.textContent = r.short;
@@ -63,12 +63,29 @@
 
       const stat = document.createElementNS(svgNS, 'text');
       stat.setAttribute('x', r.x);
-      stat.setAttribute('y', r.z + 0.55);
+      stat.setAttribute('y', r.z + 0.15);
       stat.setAttribute('text-anchor', 'middle');
       stat.setAttribute('class', 'room-2d-stat');
       stat.setAttribute('id', `stat2d-${r.sec}`);
       stat.textContent = '0/0';
       g.appendChild(stat);
+
+      const pillRect = document.createElementNS(svgNS, 'rect');
+      pillRect.setAttribute('x', r.x - 1.15);
+      pillRect.setAttribute('y', r.z + 0.42);
+      pillRect.setAttribute('width', '2.3');
+      pillRect.setAttribute('height', '0.52');
+      pillRect.setAttribute('rx', '0.24');
+      pillRect.setAttribute('class', 'room-2d-pill');
+      g.appendChild(pillRect);
+
+      const pillTxt = document.createElementNS(svgNS, 'text');
+      pillTxt.setAttribute('x', r.x);
+      pillTxt.setAttribute('y', r.z + 0.77);
+      pillTxt.setAttribute('text-anchor', 'middle');
+      pillTxt.setAttribute('class', 'room-2d-pill-txt');
+      pillTxt.textContent = 'Open Inspection';
+      g.appendChild(pillTxt);
 
       g.addEventListener('click', () => selectRoom(r.sec));
       svg.appendChild(g);
@@ -250,7 +267,7 @@
     const lbl = document.createElement('button');
     lbl.type = 'button';
     lbl.className = 'room-3d-label';
-    lbl.innerHTML = `<span class="lbl-name">${r.short}</span><small id="stat-${r.sec}">0/0</small>`;
+    lbl.innerHTML = `<span class="lbl-name">${r.short}</span><small id="stat-${r.sec}">0/0</small><span class="lbl-action">Open Inspection</span>`;
     lbl.addEventListener('click', e => {
       e.stopPropagation();
       selectRoom(r.sec);
@@ -266,12 +283,11 @@
   addWall(0.8, -6.7, 23.2, 0.22, 2.05, trimMat);
 
   function setViewMode(mode) {
-    viewMode = mode;
-    document.querySelectorAll('.view-mode-btn').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.mode === mode);
-    });
+    viewMode = mode === '2d' ? '2d' : '3d';
+    const sel = document.getElementById('viewModeSelect');
+    if (sel && sel.value !== viewMode) sel.value = viewMode;
 
-    if (mode === '2d') {
+    if (viewMode === '2d') {
       container.classList.add('hidden');
       fallback2d?.classList.remove('hidden');
       return;
@@ -279,24 +295,17 @@
 
     container.classList.remove('hidden');
     fallback2d?.classList.add('hidden');
-
-    if (mode === 'dollhouse') {
-      controls.enabled = false;
-      camera.position.copy(DEFAULT_CAM);
-      controls.target.copy(DEFAULT_TARGET);
-      camera.lookAt(DEFAULT_TARGET);
-      renderer.domElement.style.cursor = 'default';
-    } else if (mode === 'orbit') {
-      controls.enabled = true;
-      renderer.domElement.style.cursor = 'grab';
-    }
+    controls.enabled = false;
+    camera.position.copy(DEFAULT_CAM);
+    controls.target.copy(DEFAULT_TARGET);
+    camera.lookAt(DEFAULT_TARGET);
+    renderer.domElement.style.cursor = 'default';
   }
 
   function selectRoom(secId) {
     const mesh = roomMeshes.find(m => m.userData.room.sec === secId);
     if (!mesh) return;
     selectedSecId = secId;
-    // Note: Keep building completely still in Dollhouse mode so it never shifts unexpectedly
     updateAllVisuals();
     if (window.onRoomSelected) {
       window.onRoomSelected(secId);
@@ -319,8 +328,22 @@
 
       const isSelected = r.sec === selectedSecId;
       const isRec = r.sec === recommendedSecId && st !== 'completed';
-      mesh.material.emissive.setHex(isSelected ? 0x1d4ed8 : (isRec ? 0x0284c7 : 0x000000));
-      mesh.material.emissiveIntensity = isSelected ? 0.22 : (isRec ? 0.08 : 0);
+      if (isSelected) {
+        mesh.material.emissive.setHex(0x2563eb);
+        mesh.material.emissiveIntensity = 0.28;
+      } else if (st === 'editing') {
+        mesh.material.emissive.setHex(0xf59e0b);
+        mesh.material.emissiveIntensity = 0.22;
+      } else if (st === 'completed') {
+        mesh.material.emissive.setHex(0x16a34a);
+        mesh.material.emissiveIntensity = 0.14;
+      } else if (st === 'in-progress' || isRec) {
+        mesh.material.emissive.setHex(0x3b82f6);
+        mesh.material.emissiveIntensity = 0.16;
+      } else {
+        mesh.material.emissive.setHex(0x000000);
+        mesh.material.emissiveIntensity = 0;
+      }
 
       const lbl = mesh.userData.labelEl;
       if (lbl) {
@@ -329,6 +352,10 @@
         lbl.classList.toggle('is-editing', st === 'editing');
         lbl.classList.toggle('is-recommended', isRec);
         lbl.classList.toggle('is-selected', isSelected);
+        const actionEl = lbl.querySelector('.lbl-action');
+        if (actionEl) {
+          actionEl.textContent = st === 'completed' ? 'Edit Inspection' : (st === 'editing' ? 'Editing...' : 'Open Inspection');
+        }
       }
     });
 
@@ -339,6 +366,10 @@
       el.classList.add(st);
       if (sec === recommendedSecId && st !== 'completed') el.classList.add('recommended');
       if (sec === selectedSecId) el.classList.add('selected');
+      const pillTxt = el.querySelector('.room-2d-pill-txt');
+      if (pillTxt) {
+        pillTxt.textContent = st === 'completed' ? 'Edit Inspection' : (st === 'editing' ? 'Editing...' : 'Open Inspection');
+      }
     });
   }
 
@@ -399,13 +430,12 @@
   });
   document.getElementById('zoomResetBtn')?.addEventListener('click', () => {
     selectedSecId = null;
-    document.getElementById('roomInfoCard')?.classList.add('hidden');
-    setViewMode('dollhouse');
+    setViewMode('3d');
     updateAllVisuals();
   });
 
-  document.querySelectorAll('.view-mode-btn').forEach(btn => {
-    btn.addEventListener('click', () => setViewMode(btn.dataset.mode));
+  document.getElementById('viewModeSelect')?.addEventListener('change', e => {
+    setViewMode(e.target.value);
   });
 
   window.addEventListener('resize', () => {

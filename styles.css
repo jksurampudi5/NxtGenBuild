@@ -245,15 +245,32 @@ body {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
+  align-items: center;
 }
-.view-modes, .zoom-controls {
+.view-select-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 5px 10px;
+  border-radius: 7px;
+}
+.view-select-wrap select {
+  border: none;
+  background: transparent;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text);
+  cursor: pointer;
+  outline: none;
+}
+.zoom-controls {
   display: flex;
   gap: 4px;
-}
-.view-mode-btn.active {
-  background: #0f172a;
-  color: #fff;
-  border-color: #0f172a;
 }
 
 .status-legend-bar {
@@ -304,41 +321,96 @@ body {
   left: 0;
   pointer-events: auto;
   cursor: pointer;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   color: var(--text);
-  padding: 4px 8px;
-  border-radius: 6px;
+  padding: 5px 9px;
+  border-radius: 7px;
   font-size: 10.5px;
   font-weight: 600;
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 2px;
   border: 1px solid #cbd5e1;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
   white-space: nowrap;
+  transition: transform 0.12s ease, box-shadow 0.15s ease;
+}
+.room-3d-label:hover {
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+  border-color: #2563eb;
 }
 .room-3d-label small { font-size: 9.5px; color: var(--muted); font-weight: 500; }
-.room-3d-label.is-progress { border-color: #2563eb; background: #eff6ff; }
-.room-3d-label.is-completed { border-color: #16a34a; background: #dcfce7; }
-.room-3d-label.is-editing { border-color: #d97706; background: #fef3c7; }
-.room-3d-label.is-recommended { box-shadow: 0 0 0 2px #3b82f6; }
-.room-3d-label.is-selected { transform-origin: center; border-width: 2px; border-color: #0f172a; }
+.room-3d-label .lbl-action {
+  font-size: 8.5px;
+  font-weight: 700;
+  color: #1d4ed8;
+  background: #eff6ff;
+  padding: 1px 6px;
+  border-radius: 999px;
+  margin-top: 1px;
+}
+.room-3d-label.is-progress { border-color: #2563eb; background: #eff6ff; box-shadow: 0 0 12px rgba(37, 99, 235, 0.35); }
+.room-3d-label.is-completed { border-color: #16a34a; background: #dcfce7; box-shadow: 0 0 12px rgba(22, 163, 74, 0.35); }
+.room-3d-label.is-completed .lbl-action { color: #15803d; background: #bbf7d0; }
+.room-3d-label.is-editing { border-color: #d97706; background: #fef3c7; box-shadow: 0 0 14px rgba(245, 158, 11, 0.45); }
+.room-3d-label.is-editing .lbl-action { color: #b45309; background: #fde68a; }
+.room-3d-label.is-recommended { box-shadow: 0 0 0 2px #3b82f6, 0 0 14px rgba(59, 130, 246, 0.45); }
 
 .fallback-2d {
   width: 100%;
-  min-height: 440px;
+  min-height: 460px;
   padding: 16px;
-  background: #fff;
+  background: #f8fafc;
 }
-.fallback-svg { width: 100%; max-height: 500px; display: block; }
-.room-2d-zone { cursor: pointer; }
-.room-2d-zone rect { fill: #f8fafc; stroke: #64748b; stroke-width: 0.08; }
-.room-2d-zone.in-progress rect { fill: #dbeafe; stroke: #2563eb; }
-.room-2d-zone.completed rect { fill: #dcfce7; stroke: #16a34a; }
-.room-2d-zone.editing rect { fill: #fef3c7; stroke: #d97706; }
-.room-2d-zone.recommended rect { stroke-dasharray: 0.25 0.12; stroke: #2563eb; stroke-width: 0.12; }
-.room-2d-label { font-size: 0.42px; font-weight: 700; fill: #0f172a; pointer-events: none; }
-.room-2d-stat { font-size: 0.35px; fill: #475569; pointer-events: none; }
+.fallback-svg { width: 100%; max-height: 520px; display: block; user-select: none; }
+.room-2d-zone { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+.room-2d-zone:focus, .room-2d-zone *:focus { outline: none; }
+.room-2d-zone rect {
+  fill: #ffffff;
+  stroke: #94a3b8;
+  stroke-width: 0.08;
+  transition: fill 0.18s ease, stroke 0.18s ease, filter 0.18s ease;
+}
+.room-2d-zone:hover rect {
+  fill: #eff6ff;
+  stroke: #3b82f6;
+  stroke-width: 0.12;
+  filter: drop-shadow(0 0 0.25px rgba(37, 99, 235, 0.45));
+}
+.room-2d-zone.in-progress rect {
+  fill: #bfdbfe;
+  stroke: #2563eb;
+  stroke-width: 0.12;
+  filter: drop-shadow(0 0 0.3px rgba(37, 99, 235, 0.55));
+}
+.room-2d-zone.completed rect {
+  fill: #bbf7d0;
+  stroke: #16a34a;
+  stroke-width: 0.12;
+  filter: drop-shadow(0 0 0.3px rgba(22, 163, 74, 0.5));
+}
+.room-2d-zone.editing rect {
+  fill: #fde68a;
+  stroke: #d97706;
+  stroke-width: 0.14;
+  filter: drop-shadow(0 0 0.35px rgba(245, 158, 11, 0.7));
+}
+.room-2d-zone.recommended rect {
+  fill: #dbeafe;
+  stroke: #2563eb;
+  stroke-width: 0.14;
+  filter: drop-shadow(0 0 0.35px rgba(37, 99, 235, 0.65));
+}
+.room-2d-zone.selected rect {
+  stroke: #1d4ed8;
+  stroke-width: 0.16;
+  filter: drop-shadow(0 0 0.45px rgba(29, 78, 216, 0.75));
+}
+.room-2d-label { font-size: 0.42px; font-weight: 700; fill: #0f172a; pointer-events: none; stroke: none; }
+.room-2d-stat { font-size: 0.35px; fill: #334155; pointer-events: none; stroke: none; }
+.room-2d-pill { fill: #eff6ff; stroke: #93c5fd; stroke-width: 0.04; pointer-events: none; }
+.room-2d-pill-txt { font-size: 0.28px; font-weight: 700; fill: #1d4ed8; pointer-events: none; stroke: none; }
 
 .room-info-card {
   position: absolute;

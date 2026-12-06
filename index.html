@@ -69,15 +69,17 @@
             <h2>BUILDING DIAGRAM</h2>
             <span class="sample-note" title="Sample apartment geometry pending dimensioned client CAD/BIM drawing">3D Architectural Model</span>
           </div>
-          <p class="diagram-hint">Locked steady in Dollhouse view — click any room to inspect (or switch to Orbit to rotate). <strong id="nextRoomPrompt">Next recommended: 1. ENTRANCE / MAIN DOOR</strong></p>
+          <p class="diagram-hint">Click any room to open its inspection form. <strong id="nextRoomPrompt">Next recommended: 1. ENTRANCE / MAIN DOOR</strong></p>
         </div>
 
         <div class="diagram-controls">
-          <div class="view-modes" role="group" aria-label="View Modes">
-            <button type="button" class="btn view-mode-btn active" data-mode="dollhouse">Dollhouse</button>
-            <button type="button" class="btn view-mode-btn" data-mode="orbit">Orbit</button>
-            <button type="button" class="btn view-mode-btn" data-mode="2d">2D View</button>
-          </div>
+          <label class="view-select-wrap">
+            <span>View</span>
+            <select id="viewModeSelect" aria-label="Diagram View Mode">
+              <option value="3d" selected>3D View</option>
+              <option value="2d">2D View</option>
+            </select>
+          </label>
           <div class="zoom-controls">
             <button type="button" class="btn" id="zoomOutBtn" title="Zoom Out">−</button>
             <button type="button" class="btn" id="zoomResetBtn" title="Reset View">Reset View</button>
@@ -96,22 +98,10 @@
         <button id="openRecommendedBtn" class="btn btn-outline-primary" type="button">Open Next Recommended Room</button>
       </div>
 
-      <!-- 3D Viewport + 2D Fallback + Room Info Card -->
+      <!-- 3D Viewport + 2D View -->
       <div class="viewport-wrapper">
         <div id="building3d" class="building-3d-canvas"></div>
         <div id="fallback2d" class="fallback-2d hidden"></div>
-
-        <aside id="roomInfoCard" class="room-info-card hidden">
-          <div class="room-info-header">
-            <h3 id="infoCardTitle">1. Entrance</h3>
-            <span id="infoCardStatus" class="status-chip">Not Started</span>
-          </div>
-          <p id="infoCardProgress" class="room-info-progress">0 / 9 items inspected</p>
-          <div class="room-info-actions">
-            <button id="infoCardOpenBtn" class="btn btn-primary" type="button">Open Inspection</button>
-            <button id="infoCardCloseBtn" class="btn" type="button">Back to Dollhouse</button>
-          </div>
-        </aside>
       </div>
 
       <!-- Mobile / Quick-Select Room List -->
@@ -157,8 +147,7 @@
               <th>Room / Area</th>
               <th>Inspection Point</th>
               <th>Exact Location</th>
-              <th>Defect Description / Remarks</th>
-              <th>Photos</th>
+              <th>Defect Description / Comment</th>
               <th>QC Status</th>
             </tr>
           </thead>

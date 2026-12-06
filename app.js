@@ -71,29 +71,10 @@
     return `${t}-${f}-${String(sno).padStart(3, '0')}`;
   }
 
-  // Called by Building3D when user clicks a room in 3D or 2D
+  // Called by Building3D when user clicks a room or its Open Inspection button in 3D or 2D
   window.onRoomSelected = secId => {
-    const sec = sections.find(s => s.id === secId);
-    if (!sec) return;
-    activeSecId = secId;
-    const r = Storage.getRoomStatus(sec, state);
-
-    const card = document.getElementById('roomInfoCard');
-    document.getElementById('infoCardTitle').textContent = `${sec.number}. ${sec.title}`;
-    const chip = document.getElementById('infoCardStatus');
-    chip.textContent = r.status.replace('-', ' ');
-    chip.className = `status-chip ${r.status}`;
-    document.getElementById('infoCardProgress').textContent = `${r.answered} / ${r.total} items inspected (${r.ok} OK · ${r.nok} NOK · ${r.na} NA)`;
-    card.classList.remove('hidden');
+    openInspectionModal(secId);
   };
-
-  document.getElementById('infoCardOpenBtn').addEventListener('click', () => {
-    if (activeSecId) openInspectionModal(activeSecId);
-  });
-  document.getElementById('infoCardCloseBtn').addEventListener('click', () => {
-    document.getElementById('roomInfoCard').classList.add('hidden');
-    window.Building3D?.setViewMode('dollhouse');
-  });
 
   function openInspectionModal(secId) {
     const sec = sections.find(s => s.id === secId);
@@ -136,14 +117,8 @@
 
     const container = document.getElementById('checklistItems');
     container.innerHTML = sec.items.map(item => {
-      const entry = state.items[item.sno] || { status: '', remarks: '', snagId: '', location: '', photos: [], qcStatus: 'Pending' };
+      const entry = state.items[item.sno] || { status: '', remarks: '', snagId: '', location: '', qcStatus: 'Pending' };
       const isNok = entry.status === 'NOK';
-      const thumbs = (entry.photos || []).map((p, idx) => `
-        <div class="thumb-wrap">
-          <img src="${p}" alt="Snag photo ${idx + 1}" />
-          <button type="button" class="thumb-remove" data-remove-photo="${item.sno}:${idx}" title="Remove photo">&times;</button>
-        </div>
-      `).join('');
 
       return `
         <div class="item-card" id="card-${item.sno}">
@@ -153,27 +128,20 @@
               <div class="item-criteria">${escapeAttr(item.criteria)}</div>
             </div>
             <div class="status-pills">
-              <button type="button" class="pill ok ${entry.status === 'OK' ? 'active' : ''}" data-sno="${item.sno}" data-status="OK">OK</button>
-              <button type="button" class="pill nok ${entry.status === 'NOK' ? 'active' : ''}" data-sno="${item.sno}" data-status="NOK">NOK</button>
-              <button type="button" class="pill na ${entry.status === 'NA' ? 'active' : ''}" data-sno="${item.sno}" data-status="NA">NA</button>
+              <button type="button" class="pill ok ${entry.status === 'OK' ? 'active' : ''}" data-sno="${item.sno}" data-status="OK" title="OK — Accepted">OK</button>
+              <button type="button" class="pill nok ${entry.status === 'NOK' ? 'active' : ''}" data-sno="${item.sno}" data-status="NOK" title="NOK — Not OK">NOK</button>
+              <button type="button" class="pill na ${entry.status === 'NA' ? 'active' : ''}" data-sno="${item.sno}" data-status="NA" title="NA — Not Applicable">NA</button>
             </div>
           </div>
 
           <div class="remarks-row">
-            <input type="text" placeholder="Remarks (optional for OK/NA, required for NOK)..." value="${escapeAttr(entry.remarks)}" data-field="remarks" data-sno="${item.sno}" />
+            <input type="text" placeholder="${isNok ? 'Comment required: describe what needs to be fixed...' : 'Optional comment / remarks...'}" value="${escapeAttr(entry.remarks)}" data-field="remarks" data-sno="${item.sno}" style="${isNok ? 'border-color:#ef4444;background:#fffbfb;' : ''}" />
           </div>
 
           <div class="snag-details-box ${isNok ? '' : 'hidden'}">
             <div class="snag-grid">
               <input type="text" placeholder="Snag ID (e.g. TA-F05-001)" value="${escapeAttr(entry.snagId || nextSnagId(item.sno))}" data-field="snagId" data-sno="${item.sno}" />
-              <input type="text" placeholder="Exact Location (e.g. North wall near window)" value="${escapeAttr(entry.location)}" data-field="location" data-sno="${item.sno}" />
-            </div>
-            <div class="photo-row">
-              <label class="photo-upload-label">
-                + Attach Snag Photo
-                <input type="file" accept="image/*" capture="environment" data-photo-sno="${item.sno}" />
-              </label>
-              <div class="photo-thumbs">${thumbs}</div>
+              <input type="text" placeholder="Exact Location (optional, e.g. North wall near window)" value="${escapeAttr(entry.location)}" data-field="location" data-sno="${item.sno}" />
             </div>
           </div>
         </div>
@@ -188,7 +156,7 @@
     if (pill) {
       const sno = Number(pill.dataset.sno);
       const status = pill.dataset.status;
-      if (!state.items[sno]) state.items[sno] = { status: '', remarks: '', snagId: '', location: '', photos: [], qcStatus: 'Pending' };
+      if (!state.items[sno]) state.items[sno] = { status: '', remarks: '', snagId: '', location: '', qcStatus: 'Pending' };
       state.items[sno].status = state.items[sno].status === status ? '' : status;
       if (state.items[sno].status === 'NOK' && !state.items[sno].snagId) {
         state.items[sno].snagId = nextSnagId(sno);
@@ -197,18 +165,6 @@
       const sec = sections.find(s => s.id === activeSecId);
       if (sec) renderModalChecklist(sec);
       refreshAll();
-      return;
-    }
-
-    const rem = e.target.closest('.thumb-remove');
-    if (rem) {
-      const [sno, idx] = rem.dataset.removePhoto.split(':').map(Number);
-      if (state.items[sno]?.photos) {
-        state.items[sno].photos.splice(idx, 1);
-        persist();
-        const sec = sections.find(s => s.id === activeSecId);
-        if (sec) renderModalChecklist(sec);
-      }
     }
   });
 
@@ -216,25 +172,9 @@
     const sno = Number(e.target.dataset.sno);
     const field = e.target.dataset.field;
     if (!sno || !field) return;
-    if (!state.items[sno]) state.items[sno] = { status: '', remarks: '', snagId: '', location: '', photos: [], qcStatus: 'Pending' };
+    if (!state.items[sno]) state.items[sno] = { status: '', remarks: '', snagId: '', location: '', qcStatus: 'Pending' };
     state.items[sno][field] = e.target.value;
     persist();
-  });
-
-  checklistEl.addEventListener('change', async e => {
-    const sno = Number(e.target.dataset.photoSno);
-    if (!sno || !e.target.files?.[0]) return;
-    try {
-      const compressed = await Storage.compressImageFile(e.target.files[0]);
-      if (!state.items[sno]) state.items[sno] = { status: 'NOK', remarks: '', snagId: nextSnagId(sno), location: '', photos: [], qcStatus: 'Pending' };
-      if (!state.items[sno].photos) state.items[sno].photos = [];
-      state.items[sno].photos.push(compressed);
-      persist();
-      const sec = sections.find(s => s.id === activeSecId);
-      if (sec) renderModalChecklist(sec);
-    } catch (err) {
-      showToast('Could not process photo attachment.');
-    }
   });
 
   // Submit Inspection (One-Room-at-a-Time Guided Workflow)
@@ -253,7 +193,7 @@
       if (!entry || !entry.status) {
         missing.push(item.sno);
         card?.classList.add('missing-highlight');
-      } else if (entry.status === 'NOK' && !entry.remarks?.trim() && !entry.location?.trim()) {
+      } else if (entry.status === 'NOK' && !entry.remarks?.trim()) {
         invalidNok.push(item.sno);
         card?.classList.add('missing-highlight');
       }
@@ -262,7 +202,7 @@
     if (missing.length || invalidNok.length) {
       const msgs = [];
       if (missing.length) msgs.push(`Select OK / NOK / NA for item(s): #${missing.slice(0, 5).join(', #')}${missing.length > 5 ? '...' : ''}`);
-      if (invalidNok.length) msgs.push(`Add Exact Location or Remarks for NOK item(s): #${invalidNok.join(', #')}`);
+      if (invalidNok.length) msgs.push(`Add a comment describing the fix needed for NOK item(s): #${invalidNok.join(', #')}`);
       alertBox.textContent = msgs.join(' · ');
       alertBox.classList.remove('hidden');
       document.getElementById(`card-${missing[0] || invalidNok[0]}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -274,8 +214,6 @@
     persist();
 
     document.getElementById('roomModal').classList.add('hidden');
-    document.getElementById('roomInfoCard').classList.add('hidden');
-    window.Building3D?.setViewMode('dollhouse');
     refreshAll();
 
     const nextSec = Storage.getNextRecommendedSection(sections, state);
@@ -317,7 +255,6 @@
       const id = s.entry.snagId || nextSnagId(s.item.sno);
       const qcStatus = s.entry.qcStatus || 'Pending';
       if (qcStatus === 'Closed by QC') closed++;
-      const photoBadge = s.entry.photos?.length ? `${s.entry.photos.length} photo(s)` : '—';
       return `
         <tr>
           <td><strong>${escapeAttr(id)}</strong></td>
@@ -325,7 +262,6 @@
           <td>#${s.item.sno} ${escapeAttr(s.item.point)}</td>
           <td>${escapeAttr(s.entry.location) || '—'}</td>
           <td>${escapeAttr(s.entry.remarks) || '—'}</td>
-          <td>${photoBadge}</td>
           <td>
             <select data-qc-sno="${s.item.sno}">
               <option ${qcStatus === 'Pending' ? 'selected' : ''}>Pending</option>
@@ -336,7 +272,7 @@
           </td>
         </tr>
       `;
-    }).join('') : '<tr><td colspan="7" style="text-align:center;color:#64748b;">No snags logged yet. Select NOK on any inspection point to log a snag.</td></tr>';
+    }).join('') : '<tr><td colspan="6" style="text-align:center;color:#64748b;">No snags logged yet. Select NOK on any inspection point to log a snag.</td></tr>';
 
     document.getElementById('snagCountTab').textContent = snags.length;
     document.getElementById('qcClosed').textContent = closed;
