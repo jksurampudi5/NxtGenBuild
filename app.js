@@ -132,10 +132,9 @@
               <div class="item-title"><span class="item-num">#${item.sno}</span> ${escapeAttr(item.point)}</div>
               <div class="item-criteria">${escapeAttr(item.criteria)}</div>
             </div>
-            <div class="status-pills">
+            <div class="status-pills segmented-toggle">
               <button type="button" class="pill ok ${entry.status === 'OK' ? 'active' : ''}" data-sno="${item.sno}" data-status="OK" title="OK — Accepted">OK</button>
               <button type="button" class="pill nok ${entry.status === 'NOK' ? 'active' : ''}" data-sno="${item.sno}" data-status="NOK" title="NOK — Not OK">NOK</button>
-              <button type="button" class="pill na ${entry.status === 'NA' ? 'active' : ''}" data-sno="${item.sno}" data-status="NA" title="NA — Not Applicable">NA</button>
             </div>
           </div>
 
@@ -206,7 +205,7 @@
 
     if (missing.length || invalidNok.length) {
       const msgs = [];
-      if (missing.length) msgs.push(`Select OK / NOK / NA for item(s): #${missing.slice(0, 5).join(', #')}${missing.length > 5 ? '...' : ''}`);
+      if (missing.length) msgs.push(`Select OK or NOK for item(s): #${missing.slice(0, 5).join(', #')}${missing.length > 5 ? '...' : ''}`);
       if (invalidNok.length) msgs.push(`Add a comment describing the fix needed for NOK item(s): #${invalidNok.join(', #')}`);
       alertBox.textContent = msgs.join(' · ');
       alertBox.classList.remove('hidden');
@@ -227,6 +226,20 @@
     } else {
       showToast('All 12 inspection sections completed! Your final PDF report is ready.');
     }
+  });
+
+  document.getElementById('markAllOkBtn').addEventListener('click', () => {
+    const sec = sections.find(s => s.id === activeSecId);
+    if (!sec) return;
+    sec.items.forEach(item => {
+      const existing = state.items[item.sno];
+      if (!existing || !existing.status || existing.status === 'NA') {
+        state.items[item.sno] = { status: 'OK', remarks: '', snagId: '', location: '', qcStatus: 'Pending' };
+      }
+    });
+    persist();
+    renderModalChecklist(sec);
+    refreshAll();
   });
 
   document.getElementById('closeModalBtn').addEventListener('click', closeInspectionModal);

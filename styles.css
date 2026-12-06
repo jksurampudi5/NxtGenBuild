@@ -622,6 +622,18 @@ body {
 .item-title { font-weight: 700; font-size: 0.93rem; }
 .item-criteria { font-size: 0.82rem; color: var(--muted); margin-top: 5px; }
 .status-pills { display: flex; gap: 6px; flex-shrink: 0; }
+.segmented-toggle {
+  background: rgba(241, 245, 249, 0.9);
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid rgba(203, 213, 225, 0.8);
+  gap: 3px;
+}
+.segmented-toggle .pill {
+  border-color: transparent;
+  background: transparent;
+  padding: 6px 16px;
+}
 .pill {
   padding: 6px 14px;
   border-radius: 999px;
