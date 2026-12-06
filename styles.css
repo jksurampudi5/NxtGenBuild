@@ -189,9 +189,9 @@ body {
 .svg-viewport {
   overflow: auto;
   border: 1px solid var(--border);
-  border-radius: 8px;
-  background: radial-gradient(circle at 50% 45%, #f8fafc 0%, #e2e8f0 100%);
-  padding: 20px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #0f172a 0%, #1e293b 55%, #334155 100%);
+  padding: 28px;
 }
 svg#floorplan {
   width: 100%;
@@ -200,8 +200,20 @@ svg#floorplan {
   display: block;
   transition: transform 0.25s ease;
   transform-origin: center center;
-  transform: perspective(1100px) rotateX(38deg) rotateZ(-18deg) scale(0.88);
-  filter: drop-shadow(0 24px 28px rgba(15, 23, 42, 0.22));
+  transform: perspective(1000px) rotateX(44deg) rotateZ(-20deg) scale(0.86);
+  filter: drop-shadow(0 28px 34px rgba(0, 0, 0, 0.45));
+}
+.room-zone rect {
+  fill: rgba(255, 255, 255, 0.82);
+  stroke: rgba(148, 163, 184, 0.9);
+  stroke-width: 1.8;
+  cursor: pointer;
+  transition: fill 0.15s ease, stroke 0.15s ease;
+}
+.room-zone:hover rect {
+  fill: rgba(219, 234, 254, 0.92);
+  stroke: #38bdf8;
+  stroke-width: 2.4;
 }
 .room-label {
   font-size: 11px;
