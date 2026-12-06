@@ -55,7 +55,7 @@
     }
   }
 
-  function getRoomStatus(sec, state) {
+  function getRawRoomStatus(sec, state) {
     const total = sec.items.length;
     let answered = 0;
     let ok = 0, nok = 0, na = 0;
@@ -80,6 +80,20 @@
     }
 
     return { status, answered, total, ok, nok, na };
+  }
+
+  function getRoomStatus(sec, state) {
+    const raw = getRawRoomStatus(sec, state);
+    const allSecs = (typeof window !== 'undefined' && window.CHECKLIST_SECTIONS) || [];
+    const idx = allSecs.findIndex(s => s.id === sec.id);
+    if (idx > 0 && raw.status === 'completed') {
+      for (let i = 0; i < idx; i++) {
+        if (getRawRoomStatus(allSecs[i], state).status !== 'completed') {
+          return { ...raw, status: raw.answered > 0 ? 'in-progress' : 'not-started' };
+        }
+      }
+    }
+    return raw;
   }
 
   function getNextRecommendedSection(sections, state) {

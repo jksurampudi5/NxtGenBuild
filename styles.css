@@ -415,8 +415,8 @@ body {
   stroke-width: 0.16;
   filter: drop-shadow(0 0 0.45px rgba(29, 78, 216, 0.75));
 }
-.room-2d-label { font-size: 0.42px; font-weight: 700; fill: #0f172a; pointer-events: none; stroke: none; }
-.room-2d-stat { font-size: 0.35px; fill: #334155; pointer-events: none; stroke: none; }
+.room-2d-label { font-size: 0.34px; font-weight: 700; fill: #0f172a; pointer-events: none; stroke: none; }
+.room-2d-stat { font-size: 0.29px; fill: #334155; pointer-events: none; stroke: none; }
 
 .room-info-card {
   position: absolute;

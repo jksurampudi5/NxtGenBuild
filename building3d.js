@@ -57,15 +57,33 @@
 
       const text = document.createElementNS(svgNS, 'text');
       text.setAttribute('x', r.x);
-      text.setAttribute('y', r.z - 0.15);
       text.setAttribute('text-anchor', 'middle');
       text.setAttribute('class', 'room-2d-label');
-      text.textContent = r.short;
+
+      // Wrap long labels onto 2 lines so text always fits inside narrow rooms
+      const parts = r.short.split(' ');
+      if (r.short.length > 11 && parts.length >= 3) {
+        const line1 = parts.slice(0, 2).join(' ');
+        const line2 = parts.slice(2).join(' ');
+        text.setAttribute('y', r.z - 0.35);
+        const t1 = document.createElementNS(svgNS, 'tspan');
+        t1.setAttribute('x', r.x);
+        t1.textContent = line1;
+        const t2 = document.createElementNS(svgNS, 'tspan');
+        t2.setAttribute('x', r.x);
+        t2.setAttribute('dy', '0.42');
+        t2.textContent = line2;
+        text.appendChild(t1);
+        text.appendChild(t2);
+      } else {
+        text.setAttribute('y', r.z - 0.15);
+        text.textContent = r.short;
+      }
       g.appendChild(text);
 
       const stat = document.createElementNS(svgNS, 'text');
       stat.setAttribute('x', r.x);
-      stat.setAttribute('y', r.z + 0.45);
+      stat.setAttribute('y', r.short.length > 11 && parts.length >= 3 ? r.z + 0.55 : r.z + 0.4);
       stat.setAttribute('text-anchor', 'middle');
       stat.setAttribute('class', 'room-2d-stat');
       stat.setAttribute('id', `stat2d-${r.sec}`);
