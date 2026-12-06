@@ -652,7 +652,7 @@ body {
   border-radius: 8px;
   font-size: 0.84rem;
   background: rgba(255, 255, 255, 0.95);
-  margin-bottom: 8px;
+  margin-bottom: 0;
   outline: none;
 }
 .nok-comment-input:focus {

@@ -142,10 +142,6 @@
           ${isNok ? `
           <div class="snag-details-box">
             <input class="nok-comment-input" type="text" placeholder="Comment required: describe what needs to be fixed..." value="${escapeAttr(entry.remarks)}" data-field="remarks" data-sno="${item.sno}" />
-            <div class="snag-grid">
-              <input type="text" placeholder="Snag ID (e.g. TA-F05-001)" value="${escapeAttr(entry.snagId || nextSnagId(item.sno))}" data-field="snagId" data-sno="${item.sno}" />
-              <input type="text" placeholder="Exact Location (optional, e.g. North wall near window)" value="${escapeAttr(entry.location)}" data-field="location" data-sno="${item.sno}" />
-            </div>
           </div>` : ''}
         </div>
       `;
