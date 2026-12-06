@@ -219,19 +219,22 @@
     });
   });
 
-  let zoomLevel = 1;
+  let zoomLevel = 0.88;
   const floorplanSvg = document.getElementById('floorplan');
+  function applyTransform() {
+    floorplanSvg.style.transform = `perspective(1100px) rotateX(38deg) rotateZ(-18deg) scale(${zoomLevel})`;
+  }
   document.getElementById('zoomInBtn').addEventListener('click', () => {
-    zoomLevel = Math.min(2, +(zoomLevel + 0.15).toFixed(2));
-    floorplanSvg.style.transform = `scale(${zoomLevel})`;
+    zoomLevel = Math.min(1.6, +(zoomLevel + 0.12).toFixed(2));
+    applyTransform();
   });
   document.getElementById('zoomOutBtn').addEventListener('click', () => {
-    zoomLevel = Math.max(0.7, +(zoomLevel - 0.15).toFixed(2));
-    floorplanSvg.style.transform = `scale(${zoomLevel})`;
+    zoomLevel = Math.max(0.6, +(zoomLevel - 0.12).toFixed(2));
+    applyTransform();
   });
   document.getElementById('zoomResetBtn').addEventListener('click', () => {
-    zoomLevel = 1;
-    floorplanSvg.style.transform = 'scale(1)';
+    zoomLevel = 0.88;
+    applyTransform();
   });
 
   populateSectionSelect();

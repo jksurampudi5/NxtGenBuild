@@ -190,15 +190,39 @@ body {
   overflow: auto;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: #fff;
+  background: radial-gradient(circle at 50% 45%, #f8fafc 0%, #e2e8f0 100%);
+  padding: 20px;
 }
 svg#floorplan {
   width: 100%;
   height: calc(100vh - 280px);
   min-height: 460px;
   display: block;
-  transition: transform 0.2s ease;
+  transition: transform 0.25s ease;
   transform-origin: center center;
+  transform: perspective(1100px) rotateX(38deg) rotateZ(-18deg) scale(0.88);
+  filter: drop-shadow(0 24px 28px rgba(15, 23, 42, 0.22));
+}
+.room-label {
+  font-size: 11px;
+  font-weight: 600;
+  fill: #0f172a;
+  stroke: none;
+  pointer-events: none;
+}
+.room-sub {
+  font-size: 9.5px;
+  font-weight: 400;
+  fill: #64748b;
+  stroke: none;
+  pointer-events: none;
+}
+.room-stat {
+  font-size: 9.5px;
+  font-weight: 500;
+  fill: #475569;
+  stroke: none;
+  pointer-events: none;
 }
 .room-zone rect {
   fill: #f8fafc;
