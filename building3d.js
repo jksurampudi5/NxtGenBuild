@@ -105,7 +105,7 @@
   scene.background = new THREE.Color(0xe9eef5);
 
   const camera = new THREE.PerspectiveCamera(38, Math.max(container.clientWidth, 300) / Math.max(container.clientHeight, 300), 0.1, 200);
-  const DEFAULT_CAM = new THREE.Vector3(15.5, 20.5, 20.5);
+  const DEFAULT_CAM = new THREE.Vector3(0.8, 23.5, 6.5);
   const DEFAULT_TARGET = new THREE.Vector3(0.8, 0, 0.5);
   camera.position.copy(DEFAULT_CAM);
   camera.lookAt(DEFAULT_TARGET);
