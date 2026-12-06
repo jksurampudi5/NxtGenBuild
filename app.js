@@ -126,10 +126,10 @@
       const isNok = entry.status === 'NOK';
 
       return `
-        <div class="item-card" id="card-${item.sno}">
+        <div class="item-card ${entry.status ? 'status-' + entry.status.toLowerCase() : ''}" id="card-${item.sno}">
           <div class="item-top">
             <div>
-              <div class="item-title">#${item.sno} · ${escapeAttr(item.point)}</div>
+              <div class="item-title"><span class="item-num">#${item.sno}</span> ${escapeAttr(item.point)}</div>
               <div class="item-criteria">${escapeAttr(item.criteria)}</div>
             </div>
             <div class="status-pills">
@@ -139,16 +139,14 @@
             </div>
           </div>
 
-          <div class="remarks-row">
-            <input type="text" placeholder="${isNok ? 'Comment required: describe what needs to be fixed...' : 'Optional comment / remarks...'}" value="${escapeAttr(entry.remarks)}" data-field="remarks" data-sno="${item.sno}" style="${isNok ? 'border-color:#ef4444;background:#fffbfb;' : ''}" />
-          </div>
-
-          <div class="snag-details-box ${isNok ? '' : 'hidden'}">
+          ${isNok ? `
+          <div class="snag-details-box">
+            <input class="nok-comment-input" type="text" placeholder="Comment required: describe what needs to be fixed..." value="${escapeAttr(entry.remarks)}" data-field="remarks" data-sno="${item.sno}" />
             <div class="snag-grid">
               <input type="text" placeholder="Snag ID (e.g. TA-F05-001)" value="${escapeAttr(entry.snagId || nextSnagId(item.sno))}" data-field="snagId" data-sno="${item.sno}" />
               <input type="text" placeholder="Exact Location (optional, e.g. North wall near window)" value="${escapeAttr(entry.location)}" data-field="location" data-sno="${item.sno}" />
             </div>
-          </div>
+          </div>` : ''}
         </div>
       `;
     }).join('');

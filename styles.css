@@ -520,117 +520,157 @@ body {
 .text-na { color: var(--na); }
 .text-blue { color: var(--primary); }
 
-/* Modals */
+/* Glassmorphic Modals */
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.55);
+  background: rgba(15, 23, 42, 0.38);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: 18px;
   z-index: 60;
 }
 .modal-dialog {
-  background: var(--surface);
-  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 16px;
   width: 100%;
-  max-width: 820px;
+  max-width: 840px;
   max-height: 90vh;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.28);
+  box-shadow: 0 28px 64px rgba(15, 23, 42, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   overflow: hidden;
 }
 .modal-pdf { max-width: 980px; }
 .modal-header {
-  padding: 14px 20px;
-  border-bottom: 1px solid var(--border);
+  padding: 16px 22px;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.75);
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  background: var(--bg);
+  background: rgba(248, 250, 252, 0.72);
+  backdrop-filter: blur(12px);
 }
 .modal-title-row { display: flex; align-items: center; gap: 10px; }
-.modal-header h2 { margin: 0; font-size: 1.05rem; }
+.modal-header h2 { margin: 0; font-size: 1.08rem; letter-spacing: -0.01em; }
 .modal-sub { color: var(--muted); font-size: 0.78rem; }
 .modal-header-actions { display: flex; gap: 8px; }
-.modal-body { padding: 16px 20px; overflow-y: auto; flex: 1; }
+.modal-body { padding: 18px 22px; overflow-y: auto; flex: 1; }
 .modal-footer {
-  padding: 12px 20px;
-  border-top: 1px solid var(--border);
+  padding: 14px 22px;
+  border-top: 1px solid rgba(226, 232, 240, 0.75);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: var(--bg);
+  background: rgba(248, 250, 252, 0.76);
+  backdrop-filter: blur(12px);
 }
 .autosave-hint { font-size: 0.78rem; color: var(--muted); }
 .modal-footer-btns { display: flex; gap: 8px; }
 
-/* Checklist Cards & NOK Snag Box */
+/* Frosted Glass Checklist Cards & NOK Snag Box */
 .item-card {
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  padding: 14px;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 12px;
+  padding: 14px 16px;
   margin-bottom: 12px;
-  background: var(--surface);
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease, background 0.14s ease;
 }
-.item-card.missing-highlight { border-color: var(--nok); background: #fffbfb; }
+.item-card:hover {
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07);
+}
+.item-card.status-ok {
+  border-color: rgba(34, 197, 94, 0.45);
+  background: rgba(240, 253, 244, 0.72);
+}
+.item-card.status-nok {
+  border-color: rgba(239, 68, 68, 0.5);
+  background: rgba(254, 242, 242, 0.72);
+}
+.item-card.status-na {
+  border-color: rgba(148, 163, 184, 0.5);
+  background: rgba(248, 250, 252, 0.78);
+}
+.item-card.missing-highlight { border-color: var(--nok); box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.25); }
 .item-top {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
+  gap: 14px;
   align-items: flex-start;
 }
-.item-title { font-weight: 700; font-size: 0.92rem; }
-.item-criteria { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+.item-num {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: rgba(219, 234, 254, 0.7);
+  padding: 1px 7px;
+  border-radius: 6px;
+  margin-right: 4px;
+}
+.item-title { font-weight: 700; font-size: 0.93rem; }
+.item-criteria { font-size: 0.82rem; color: var(--muted); margin-top: 5px; }
 .status-pills { display: flex; gap: 6px; flex-shrink: 0; }
 .pill {
-  padding: 6px 13px;
+  padding: 6px 14px;
   border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--surface);
+  border: 1px solid rgba(203, 213, 225, 0.9);
+  background: rgba(255, 255, 255, 0.9);
   font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.12s ease, background 0.12s ease;
 }
-.pill.ok.active { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); }
-.pill.nok.active { background: var(--nok-bg); color: var(--nok); border-color: var(--nok); }
-.pill.na.active { background: var(--na-bg); color: var(--na); border-color: var(--na); }
-
-.remarks-row {
-  margin-top: 10px;
-  display: flex;
-  gap: 8px;
-}
-.remarks-row input {
-  flex: 1;
-  padding: 7px 10px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  font-size: 0.82rem;
-}
+.pill:hover { transform: translateY(-1px); }
+.pill.ok.active { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); box-shadow: 0 2px 8px rgba(22, 163, 74, 0.2); }
+.pill.nok.active { background: var(--nok-bg); color: var(--nok); border-color: var(--nok); box-shadow: 0 2px 8px rgba(185, 28, 28, 0.2); }
+.pill.na.active { background: var(--na-bg); color: var(--na); border-color: #64748b; }
 
 .snag-details-box {
-  margin-top: 10px;
-  padding: 10px;
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(254, 226, 226, 0.45);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(252, 165, 165, 0.8);
+}
+.nok-comment-input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #f87171;
   border-radius: 8px;
-  background: #fef2f2;
-  border: 1px solid #fecaca;
+  font-size: 0.84rem;
+  background: rgba(255, 255, 255, 0.95);
+  margin-bottom: 8px;
+  outline: none;
+}
+.nok-comment-input:focus {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.18);
 }
 .snag-grid {
   display: grid;
   grid-template-columns: 1fr 1.5fr;
   gap: 8px;
-  margin-bottom: 8px;
 }
 .snag-grid input {
   padding: 7px 10px;
-  border: 1px solid #fca5a5;
-  border-radius: 6px;
-  font-size: 0.82rem;
-  background: #fff;
+  border: 1px solid rgba(252, 165, 165, 0.9);
+  border-radius: 7px;
+  font-size: 0.8rem;
+  background: rgba(255, 255, 255, 0.9);
+  outline: none;
 }
 .photo-row {
   display: flex;
