@@ -181,8 +181,8 @@ body {
 .tabs {
   display: flex;
   gap: 6px;
-  padding: 14px 24px 0;
-  max-width: 1440px;
+  padding: 12px 18px 0;
+  width: 100%;
   margin: 0 auto;
   overflow-x: auto;
 }
@@ -205,9 +205,9 @@ body {
 }
 
 .container {
-  max-width: 1440px;
-  margin: 0 auto 40px;
-  padding: 0 24px;
+  width: 100%;
+  margin: 0 auto 36px;
+  padding: 0 18px;
 }
 .panel {
   background: var(--surface);
@@ -313,8 +313,8 @@ body {
 }
 .building-3d-canvas {
   width: 100%;
-  height: calc(100vh - 360px);
-  min-height: 440px;
+  height: clamp(480px, calc(100vh - 265px), 760px);
+  min-height: 460px;
   position: relative;
 }
 .labels-overlay {
@@ -363,11 +363,11 @@ body {
 
 .fallback-2d {
   width: 100%;
-  min-height: 460px;
-  padding: 16px;
+  min-height: 480px;
+  padding: 12px;
   background: #f8fafc;
 }
-.fallback-svg { width: 100%; max-height: 520px; display: block; user-select: none; }
+.fallback-svg { width: 100%; height: clamp(460px, calc(100vh - 290px), 720px); display: block; user-select: none; }
 .room-2d-zone { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; transition: transform 0.16s ease; transform-box: fill-box; transform-origin: center; }
 .room-2d-zone:focus, .room-2d-zone *:focus { outline: none; }
 .room-2d-zone.locked { opacity: 0.55; cursor: not-allowed; }

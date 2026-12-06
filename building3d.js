@@ -39,7 +39,8 @@
     if (!fallback2d) return;
     const svgNS = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(svgNS, 'svg');
-    svg.setAttribute('viewBox', '-11.5 -7.5 24 15.5');
+    svg.setAttribute('viewBox', '-10.2 -6.8 22.1 14.3');
+    svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
     svg.setAttribute('class', 'fallback-svg');
 
     ROOMS.forEach(r => {
@@ -125,10 +126,20 @@
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0xe9eef5);
 
-  const camera = new THREE.PerspectiveCamera(38, Math.max(container.clientWidth, 300) / Math.max(container.clientHeight, 300), 0.1, 200);
-  const DEFAULT_CAM = new THREE.Vector3(0.8, 24.5, 5.2);
+  const camera = new THREE.PerspectiveCamera(36, Math.max(container.clientWidth, 300) / Math.max(container.clientHeight, 300), 0.1, 200);
   const DEFAULT_TARGET = new THREE.Vector3(0.8, 0, 0.4);
-  camera.position.copy(DEFAULT_CAM);
+  const CAM_DIR = new THREE.Vector3(0, 1, 0.22).normalize();
+
+  function getFitCameraPosition() {
+    const aspect = Math.max(container.clientWidth, 300) / Math.max(container.clientHeight, 300);
+    const vFov = THREE.MathUtils.degToRad(camera.fov);
+    const hFov = 2 * Math.atan(Math.tan(vFov / 2) * aspect);
+    const distV = (16.4 / 2) / Math.tan(vFov / 2);
+    const distH = (24.8 / 2) / Math.tan(hFov / 2);
+    const dist = Math.max(distV, distH) * 1.03;
+    return DEFAULT_TARGET.clone().addScaledVector(CAM_DIR, dist);
+  }
+  camera.position.copy(getFitCameraPosition());
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
   renderer.setSize(container.clientWidth, container.clientHeight);
@@ -307,7 +318,7 @@
     container.classList.remove('hidden');
     fallback2d?.classList.add('hidden');
     controls.enabled = false;
-    camera.position.copy(DEFAULT_CAM);
+    camera.position.copy(getFitCameraPosition());
     controls.target.copy(DEFAULT_TARGET);
     camera.lookAt(DEFAULT_TARGET);
     renderer.domElement.style.cursor = 'default';
@@ -470,6 +481,10 @@
     camera.aspect = container.clientWidth / container.clientHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(container.clientWidth, container.clientHeight);
+    if (viewMode === '3d') {
+      camera.position.copy(getFitCameraPosition());
+      camera.lookAt(DEFAULT_TARGET);
+    }
   });
 
   function animate() {
