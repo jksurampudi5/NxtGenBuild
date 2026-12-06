@@ -154,9 +154,20 @@
     });
   }
 
+  function resetState() {
+    const fresh = defaultState();
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem('nxtgen_pdi_state');
+    } catch (e) { /* ignore */ }
+    saveState(fresh);
+    return fresh;
+  }
+
   window.PDIStorage = {
     loadState,
     saveState,
+    resetState,
     getRoomStatus,
     getNextRecommendedSection,
     isRoomUnlocked,

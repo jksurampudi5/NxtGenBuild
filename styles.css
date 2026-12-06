@@ -141,6 +141,14 @@ body {
   border-color: #93c5fd;
   background: var(--primary-soft);
 }
+.btn-danger-outline {
+  color: var(--nok);
+  border-color: #fca5a5;
+  background: #fff5f5;
+}
+.btn-danger-outline:hover {
+  background: var(--nok-bg);
+}
 
 /* Banners & Toast */
 .completion-banner {

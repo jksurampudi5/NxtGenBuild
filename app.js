@@ -477,5 +477,18 @@
     document.getElementById('pdfModal').classList.add('hidden');
   });
 
+  document.getElementById('resetAllBtn').addEventListener('click', () => {
+    if (!window.confirm('Reset all inspection responses, snags, and QC clearance back to zero?')) return;
+    state = Storage.resetState();
+    towerSelect.value = state.meta.tower;
+    flatInput.value = state.meta.flat;
+    dateInput.value = state.meta.date;
+    inspectorInput.value = state.meta.inspector;
+    document.getElementById('roomModal').classList.add('hidden');
+    window.Building3D?.setViewMode(document.getElementById('viewModeSelect')?.value || '3d');
+    refreshAll();
+    showToast('All inspection data has been reset. Start from 1. ENTRANCE / MAIN DOOR.');
+  });
+
   refreshAll();
 })();
