@@ -154,6 +154,7 @@
     setActiveSection(secId);
     document.getElementById('roomModal').classList.remove('hidden');
   }
+  window.openRoomModal = openModal;
 
   function closeModal() {
     document.getElementById('roomModal').classList.add('hidden');

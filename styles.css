@@ -187,11 +187,32 @@ body {
   gap: 6px;
 }
 .svg-viewport {
-  overflow: auto;
+  overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: linear-gradient(145deg, #0f172a 0%, #1e293b 55%, #334155 100%);
-  padding: 28px;
+  background: #0f172a;
+}
+.room-3d-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: rgba(15, 23, 42, 0.85);
+  color: #f8fafc;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  white-space: nowrap;
+}
+.room-3d-label small {
+  font-size: 10px;
+  color: #93c5fd;
+  font-weight: 500;
 }
 svg#floorplan {
   width: 100%;
