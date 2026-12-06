@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NxtGen Build — Predelivery Inspection & Snag Portal</title>
+  <title>NxtGen Build — Predelivery Inspection | VERTEX 33 WEST</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -11,142 +11,269 @@
     <div class="brand">
       <img src="Logo.png" alt="NxtGen Build Logo" />
       <div>
-        <h1>NxtGen Build — Predelivery Inspection</h1>
-        <p>VERTEX 33 WEST · 171-Point Flat Handover & Snag Register</p>
+        <div class="brand-row">
+          <h1>NxtGen Build</h1>
+          <span class="badge-project">VERTEX 33 WEST</span>
+        </div>
+        <p>Predelivery Inspection · 171-Point Flat Handover &amp; Snag Register</p>
       </div>
     </div>
+
     <div class="meta-bar">
-      <select id="towerSelect" aria-label="Tower">
-        <option value="TOWER A">TOWER A</option>
-        <option value="TOWER B">TOWER B</option>
-        <option value="TOWER C">TOWER C</option>
-      </select>
-      <input id="flatInput" type="text" placeholder="Flat No. (e.g. F05)" value="F05" size="12" />
-      <input id="dateInput" type="date" />
-      <button class="btn btn-primary" onclick="window.print()">Print / Export PDF</button>
+      <label class="meta-field">
+        <span>Tower</span>
+        <select id="towerSelect" aria-label="Tower">
+          <option value="TOWER A">A</option>
+          <option value="TOWER B">B</option>
+          <option value="TOWER C">C</option>
+        </select>
+      </label>
+      <label class="meta-field">
+        <span>Flat</span>
+        <input id="flatInput" type="text" placeholder="F05" value="F05" size="6" />
+      </label>
+      <label class="meta-field">
+        <span>Date</span>
+        <input id="dateInput" type="date" />
+      </label>
+      <label class="meta-field">
+        <span>Inspector</span>
+        <input id="inspectorInput" type="text" placeholder="Inspector Name" size="13" />
+      </label>
+      <span id="saveIndicator" class="save-pill" title="Saved locally in browser">Saved</span>
+      <button id="resetAllBtn" class="btn btn-danger-outline" type="button" title="Clear all inspection responses and start fresh">Reset All</button>
+      <button id="exportPdfTopBtn" class="btn btn-primary" type="button">Export PDF</button>
     </div>
   </header>
 
+  <!-- Completion Banner -->
+  <div id="completionBanner" class="completion-banner hidden">
+    <span>All inspection sections have been completed. Your final inspection report is ready.</span>
+    <button id="bannerGeneratePdfBtn" class="btn btn-success" type="button">GENERATE FINAL PDF</button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="toast hidden" role="status" aria-live="polite"></div>
+
   <nav class="tabs">
-    <button class="tab active" data-tab="inspection">1. Interactive Building & Checklist</button>
+    <button class="tab active" data-tab="inspection">1. BUILDING DIAGRAM</button>
     <button class="tab" data-tab="snags">2. Snag Register (<span id="snagCountTab">0</span>)</button>
-    <button class="tab" data-tab="clearance">3. Summary & Final QC Clearance</button>
+    <button class="tab" data-tab="clearance">3. Final QC Clearance</button>
   </nav>
 
   <main class="container">
-    <!-- TAB 1: INTERACTIVE DIAGRAM + CHECKLIST -->
+    <!-- TAB 1: BUILDING DIAGRAM + DASHBOARD -->
     <section id="tab-inspection" class="panel">
-      <div class="workspace">
-        <div class="diagram-card">
-          <h2>Interactive Flat / Building Diagram</h2>
-          <p class="diagram-hint">Click any room or zone to inspect its checklist items.</p>
-          <svg id="floorplan" viewBox="0 0 420 460" xmlns="http://www.w3.org/2000/svg">
-            <!-- Living Room -->
-            <rect class="room-zone active" data-sec="sec-2" x="15" y="15" width="220" height="150" rx="4" />
-            <text class="room-label" x="25" y="35">2. LIVING ROOM</text>
-            <text class="room-stat" id="stat-sec-2" x="25" y="50">0/15</text>
-
-            <!-- Entrance / Main Door -->
-            <rect class="room-zone" data-sec="sec-1" x="15" y="170" width="95" height="65" rx="4" />
-            <text class="room-label" x="22" y="192">1. ENTRANCE</text>
-            <text class="room-stat" id="stat-sec-1" x="22" y="207">0/9</text>
-
-            <!-- Kitchen -->
-            <rect class="room-zone" data-sec="sec-6" x="240" y="15" width="165" height="110" rx="4" />
-            <text class="room-label" x="250" y="35">6. KITCHEN</text>
-            <text class="room-stat" id="stat-sec-6" x="250" y="50">0/15</text>
-
-            <!-- Utility / Balcony -->
-            <rect class="room-zone" data-sec="sec-7" x="240" y="130" width="165" height="65" rx="4" />
-            <text class="room-label" x="250" y="152">7. UTILITY / BALCONY</text>
-            <text class="room-stat" id="stat-sec-7" x="250" y="167">0/14</text>
-
-            <!-- Master Bedroom -->
-            <rect class="room-zone" data-sec="sec-3" x="15" y="240" width="190" height="120" rx="4" />
-            <text class="room-label" x="25" y="262">3. MASTER BEDROOM</text>
-            <text class="room-stat" id="stat-sec-3" x="25" y="277">0/15</text>
-
-            <!-- Master Toilet -->
-            <rect class="room-zone" data-sec="sec-9" x="115" y="170" width="120" height="65" rx="4" />
-            <text class="room-label" x="122" y="192">9. MASTER TOILET</text>
-            <text class="room-stat" id="stat-sec-9" x="122" y="207">0/16</text>
-
-            <!-- Bedroom 2 -->
-            <rect class="room-zone" data-sec="sec-4" x="210" y="200" width="195" height="90" rx="4" />
-            <text class="room-label" x="220" y="222">4. BEDROOM 2</text>
-            <text class="room-stat" id="stat-sec-4" x="220" y="237">0/15</text>
-
-            <!-- Bedroom 3 -->
-            <rect class="room-zone" data-sec="sec-5" x="210" y="295" width="195" height="65" rx="4" />
-            <text class="room-label" x="220" y="317">5. BEDROOM 3</text>
-            <text class="room-stat" id="stat-sec-5" x="220" y="332">0/15</text>
-
-            <!-- Common Toilet -->
-            <rect class="room-zone" data-sec="sec-8" x="15" y="365" width="130" height="80" rx="4" />
-            <text class="room-label" x="25" y="387">8. COMMON TOILET</text>
-            <text class="room-stat" id="stat-sec-8" x="25" y="402">0/16</text>
-
-            <!-- MEP / Electrical / Plumbing -->
-            <rect class="room-zone" data-sec="sec-10" x="150" y="365" width="125" height="80" rx="4" />
-            <text class="room-label" x="158" y="387">10-11. MEP</text>
-            <text class="room-stat" id="stat-sec-10" x="158" y="402">Electrical &amp; Plumbing</text>
-
-            <!-- Final Cleaning -->
-            <rect class="room-zone" data-sec="sec-12" x="280" y="365" width="125" height="80" rx="4" />
-            <text class="room-label" x="288" y="387">12. FINAL</text>
-            <text class="room-stat" id="stat-sec-12" x="288" y="402">Cleaning &amp; Handover</text>
-          </svg>
-
-          <div class="summary-strip">
-            <div class="stat-box"><div class="num" id="sumTotal">171</div><div class="lbl">Total</div></div>
-            <div class="stat-box"><div class="num" style="color:var(--ok)" id="sumOk">0</div><div class="lbl">OK</div></div>
-            <div class="stat-box"><div class="num" style="color:var(--nok)" id="sumNok">0</div><div class="lbl">NOK</div></div>
-            <div class="stat-box"><div class="num" style="color:var(--na)" id="sumNa">0</div><div class="lbl">NA</div></div>
+      <div class="diagram-toolbar">
+        <div>
+          <div class="title-row">
+            <h2>BUILDING DIAGRAM</h2>
+            <span class="sample-note" title="Sample apartment geometry pending dimensioned client CAD/BIM drawing">3D Architectural Model</span>
           </div>
+          <p class="diagram-hint">Click any room to open its inspection form. <strong id="nextRoomPrompt">Next recommended: 1. ENTRANCE / MAIN DOOR</strong></p>
         </div>
 
-        <div>
-          <div class="checklist-header">
-            <h2 id="activeSectionTitle">2. LIVING ROOM</h2>
-            <select id="sectionSelect" aria-label="Jump to section"></select>
+        <div class="diagram-controls">
+          <label class="view-select-wrap">
+            <span>View</span>
+            <select id="viewModeSelect" aria-label="Diagram View Mode">
+              <option value="3d" selected>3D View</option>
+              <option value="2d">2D View</option>
+            </select>
+          </label>
+          <div class="zoom-controls">
+            <button type="button" class="btn" id="zoomOutBtn" title="Zoom Out">−</button>
+            <button type="button" class="btn" id="zoomResetBtn" title="Reset View">Reset View</button>
+            <button type="button" class="btn" id="zoomInBtn" title="Zoom In">+</button>
           </div>
-          <div id="checklistItems"></div>
+        </div>
+      </div>
+
+      <div class="status-legend-bar">
+        <div class="status-legend" aria-label="Room status legend">
+          <span class="legend-item"><i class="dot not-started"></i>Not Started</span>
+          <span class="legend-item"><i class="dot in-progress"></i>In Progress</span>
+          <span class="legend-item"><i class="dot completed"></i>Completed</span>
+          <span class="legend-item"><i class="dot editing"></i>Editing</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="diagramResetBtn" class="btn btn-danger-outline" type="button">Reset Form</button>
+          <button id="openRecommendedBtn" class="btn btn-outline-primary" type="button">Open Next Recommended Room</button>
+        </div>
+      </div>
+
+      <!-- 3D Viewport + 2D View -->
+      <div class="viewport-wrapper">
+        <div id="building3d" class="building-3d-canvas"></div>
+        <div id="fallback2d" class="fallback-2d hidden"></div>
+      </div>
+
+      <!-- Mobile / Quick-Select Room List -->
+      <div id="mobileRoomList" class="mobile-room-list" aria-label="Quick Room Selector"></div>
+
+      <!-- Inspection Dashboard -->
+      <div class="dashboard-block">
+        <div class="progress-header">
+          <span>Overall Inspection Progress</span>
+          <strong id="progressPercentLabel">0% (0 / 171)</strong>
+        </div>
+        <div class="progress-track">
+          <div id="progressBarFill" class="progress-fill" style="width:0%"></div>
+        </div>
+
+        <div class="summary-strip">
+          <div class="stat-box"><div class="num" id="sumTotal">171</div><div class="lbl">Total Points</div></div>
+          <div class="stat-box"><div class="num" id="sumAnswered">0</div><div class="lbl">Answered</div></div>
+          <div class="stat-box"><div class="num text-ok" id="sumOk">0</div><div class="lbl">OK</div></div>
+          <div class="stat-box"><div class="num text-nok" id="sumNok">0</div><div class="lbl">NOK</div></div>
+          <div class="stat-box"><div class="num text-na" id="sumNa">0</div><div class="lbl">NA</div></div>
+          <div class="stat-box"><div class="num" id="sumRemaining">171</div><div class="lbl">Remaining</div></div>
+          <div class="stat-box"><div class="num text-ok" id="sumRoomsDone">0</div><div class="lbl">Completed Rooms</div></div>
+          <div class="stat-box"><div class="num text-blue" id="sumRoomsProg">0</div><div class="lbl">In Progress</div></div>
+          <div class="stat-box"><div class="num text-na" id="sumRoomsNot">12</div><div class="lbl">Not Started</div></div>
         </div>
       </div>
     </section>
 
     <!-- TAB 2: SNAG REGISTER -->
     <section id="tab-snags" class="panel hidden">
-      <h2>Flat-Wise Snag Register</h2>
-      <p class="diagram-hint">Every item marked <strong>NOK</strong> is automatically logged here. QC must physically re-inspect before marking Closed.</p>
-      <table class="snag-table">
-        <thead>
-          <tr>
-            <th>Snag ID</th>
-            <th>Room / Area</th>
-            <th>Point</th>
-            <th>Remarks / Exact Location</th>
-            <th>Status</th>
-          </tr>
-        </thead>
-        <tbody id="snagTableBody"></tbody>
-      </table>
+      <div class="section-head">
+        <div>
+          <h2>Flat-Wise Snag Register</h2>
+          <p class="diagram-hint">Every item marked <strong>NOK</strong> is logged automatically. QC must physically re-inspect before marking Closed.</p>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="snag-table">
+          <thead>
+            <tr>
+              <th>Snag ID</th>
+              <th>Room / Area</th>
+              <th>Inspection Point</th>
+              <th>Exact Location</th>
+              <th>Defect Description / Comment</th>
+              <th>QC Status</th>
+            </tr>
+          </thead>
+          <tbody id="snagTableBody"></tbody>
+        </table>
+      </div>
     </section>
 
     <!-- TAB 3: FINAL QC CLEARANCE -->
     <section id="tab-clearance" class="panel hidden">
-      <h2>13. Flat-Wise Snag Summary & 14. Final QC Clearance</h2>
-      <div class="summary-strip" style="max-width:600px;margin-bottom:20px;">
-        <div class="stat-box"><div class="num" id="qcTotalSnags">0</div><div class="lbl">Total Snags</div></div>
-        <div class="stat-box"><div class="num" id="qcPending">0</div><div class="lbl">Pending</div></div>
-        <div class="stat-box"><div class="num" id="qcClosed">0</div><div class="lbl">Closed by QC</div></div>
-        <div class="stat-box"><div class="num" id="qcProgress">0%</div><div class="lbl">Inspected</div></div>
+      <div class="section-head">
+        <div>
+          <h2>13. Flat-Wise Snag Summary &amp; 14. Final QC Clearance</h2>
+          <p class="diagram-hint">Distinguishes between Inspection Completed and Property Cleared for Handover.</p>
+        </div>
+        <button id="clearancePdfBtn" class="btn btn-primary" type="button">GENERATE FINAL PDF</button>
       </div>
+
+      <div class="clearance-status-grid">
+        <div class="clearance-card">
+          <span class="lbl">Inspection Status</span>
+          <strong id="inspectionGateStatus">Inspection In Progress</strong>
+        </div>
+        <div class="clearance-card">
+          <span class="lbl">Handover Clearance Status</span>
+          <strong id="handoverGateStatus">Not Cleared</strong>
+        </div>
+        <div class="clearance-card">
+          <span class="lbl">Unresolved Snags</span>
+          <strong id="qcPending">0</strong>
+        </div>
+        <div class="clearance-card">
+          <span class="lbl">Closed by QC</span>
+          <strong id="qcClosed">0</strong>
+        </div>
+      </div>
+
+      <h3>Room-Wise Completion</h3>
+      <div id="roomSummaryList" class="room-summary-grid"></div>
+
+      <h3 style="margin-top:20px;">7-Point Final QC Verification</h3>
       <div id="qcChecklist"></div>
+
+      <div class="signoff-card">
+        <h3>Inspector Sign-Off &amp; Customer Acknowledgement</h3>
+        <div class="signoff-grid">
+          <label>
+            <span>Inspector Sign-Off Name</span>
+            <input id="inspectorSignInput" type="text" placeholder="Full Name / Employee ID" />
+          </label>
+          <label>
+            <span>Customer Acknowledgement</span>
+            <input id="customerSignInput" type="text" placeholder="Customer Name / Reference" />
+          </label>
+        </div>
+        <label class="confirm-handover-label">
+          <input id="confirmHandoverCheckbox" type="checkbox" />
+          <span>I explicitly confirm all mandatory inspection sections are complete and unresolved snags are zero before clearing property for handover.</span>
+        </label>
+        <p id="handoverValidationMsg" class="validation-note"></p>
+      </div>
     </section>
   </main>
 
+  <!-- ROOM INSPECTION MODAL -->
+  <div id="roomModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="activeSectionTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title-row">
+            <h2 id="activeSectionTitle">1. ENTRANCE / MAIN DOOR</h2>
+            <span id="modalRoomBadge" class="status-chip">Not Started</span>
+          </div>
+          <small id="modalProgressText" class="modal-sub">0 of 9 answered</small>
+        </div>
+        <div class="modal-header-actions">
+          <button id="markAllOkBtn" class="btn btn-success" type="button" title="Mark all unanswered items in this room as OK">Mark All OK</button>
+          <button id="closeModalBtn" class="btn" type="button">Close</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div id="modalValidationAlert" class="validation-alert hidden"></div>
+        <div id="checklistItems"></div>
+      </div>
+
+      <div class="modal-footer">
+        <span class="autosave-hint">Changes auto-saved locally</span>
+        <div class="modal-footer-btns">
+          <button id="cancelModalBtn" class="btn" type="button">Back to Diagram</button>
+          <button id="submitRoomBtn" class="btn btn-primary" type="button">Submit Inspection</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PDF PREVIEW & DELIVERY MODAL -->
+  <div id="pdfModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-pdf">
+      <div class="modal-header">
+        <h2>Final Inspection Report (PDF)</h2>
+        <div class="modal-header-actions">
+          <button id="pdfDownloadBtn" class="btn btn-primary" type="button">Download PDF</button>
+          <button id="pdfPrintBtn" class="btn" type="button">Print PDF</button>
+          <button id="pdfShareBtn" class="btn" type="button">Share PDF</button>
+          <button id="pdfCloseBtn" class="btn" type="button">Close</button>
+        </div>
+      </div>
+      <div class="modal-body" style="padding:0;height:75vh;">
+        <iframe id="pdfPreviewFrame" title="PDF Preview" style="width:100%;height:100%;border:none;"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
   <script src="checklist-data.js"></script>
+  <script src="storage.js"></script>
+  <script src="building3d.js"></script>
+  <script src="pdf-report.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
