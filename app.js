@@ -79,6 +79,11 @@
   function openInspectionModal(secId) {
     const sec = sections.find(s => s.id === secId);
     if (!sec) return;
+    if (!Storage.isRoomUnlocked(sec, sections, state)) {
+      const nextSec = Storage.getNextRecommendedSection(sections, state);
+      showToast(`Sequential order required: complete ${nextSec ? `${nextSec.number}. ${nextSec.title}` : 'the current room'} first.`);
+      return;
+    }
     activeSecId = secId;
 
     // If already submitted/completed, mark as EDITING while reopened
@@ -360,14 +365,17 @@
     const nextSec = Storage.getNextRecommendedSection(sections, state);
 
     // Update 3D / 2D room visuals & labels
+    const unlockedMap = {};
     sections.forEach(sec => {
       const r = Storage.getRoomStatus(sec, state);
+      unlockedMap[sec.id] = Storage.isRoomUnlocked(sec, sections, state);
       window.Building3D?.setRoomStatus(sec.id, r.status);
       const stat3d = document.getElementById(`stat-${sec.id}`);
       const stat2d = document.getElementById(`stat2d-${sec.id}`);
-      if (stat3d) stat3d.textContent = `${r.answered}/${r.total}`;
-      if (stat2d) stat2d.textContent = `${r.answered}/${r.total}`;
+      if (stat3d) stat3d.textContent = unlockedMap[sec.id] ? `${r.answered}/${r.total}` : `${r.answered}/${r.total} 🔒`;
+      if (stat2d) stat2d.textContent = unlockedMap[sec.id] ? `${r.answered}/${r.total}` : `${r.answered}/${r.total} 🔒`;
     });
+    window.Building3D?.setUnlockedRooms(unlockedMap);
     window.Building3D?.setRecommended(nextSec ? nextSec.id : null);
 
     // Next recommended indicator
@@ -378,8 +386,11 @@
     // Mobile quick-pick chips
     document.getElementById('mobileRoomList').innerHTML = sections.map(sec => {
       const r = Storage.getRoomStatus(sec, state);
+      const unlocked = unlockedMap[sec.id];
       const recCls = nextSec && nextSec.id === sec.id ? 'recommended' : '';
-      return `<button type="button" class="room-chip-btn ${r.status} ${recCls}" data-chip-sec="${sec.id}">${sec.number}. ${escapeAttr(sec.title)} (${r.answered}/${r.total})</button>`;
+      const lockCls = unlocked ? '' : 'locked';
+      const lockIcon = unlocked ? '' : '🔒 ';
+      return `<button type="button" class="room-chip-btn ${r.status} ${recCls} ${lockCls}" data-chip-sec="${sec.id}">${lockIcon}${sec.number}. ${escapeAttr(sec.title)} (${r.answered}/${r.total})</button>`;
     }).join('');
 
     // Dashboard metrics & progress bar

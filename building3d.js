@@ -27,10 +27,12 @@
     'editing':     { floor: 0xfde047, edge: 0xb45309 }
   };
 
-  let viewMode = 'dollhouse'; // 'dollhouse' (locked static) | 'orbit' (free rotate) | '2d'
+  let viewMode = '3d'; // '3d' (locked static) | '2d'
   let selectedSecId = null;
   let recommendedSecId = 'sec-1';
   let roomStatuses = {};
+  let unlockedMap = {};
+  let hoveredSecId = null;
 
   // Build 2D fallback SVG dynamically
   function build2DFallback() {
@@ -55,7 +57,7 @@
 
       const text = document.createElementNS(svgNS, 'text');
       text.setAttribute('x', r.x);
-      text.setAttribute('y', r.z - 0.35);
+      text.setAttribute('y', r.z - 0.15);
       text.setAttribute('text-anchor', 'middle');
       text.setAttribute('class', 'room-2d-label');
       text.textContent = r.short;
@@ -63,29 +65,12 @@
 
       const stat = document.createElementNS(svgNS, 'text');
       stat.setAttribute('x', r.x);
-      stat.setAttribute('y', r.z + 0.15);
+      stat.setAttribute('y', r.z + 0.45);
       stat.setAttribute('text-anchor', 'middle');
       stat.setAttribute('class', 'room-2d-stat');
       stat.setAttribute('id', `stat2d-${r.sec}`);
       stat.textContent = '0/0';
       g.appendChild(stat);
-
-      const pillRect = document.createElementNS(svgNS, 'rect');
-      pillRect.setAttribute('x', r.x - 1.15);
-      pillRect.setAttribute('y', r.z + 0.42);
-      pillRect.setAttribute('width', '2.3');
-      pillRect.setAttribute('height', '0.52');
-      pillRect.setAttribute('rx', '0.24');
-      pillRect.setAttribute('class', 'room-2d-pill');
-      g.appendChild(pillRect);
-
-      const pillTxt = document.createElementNS(svgNS, 'text');
-      pillTxt.setAttribute('x', r.x);
-      pillTxt.setAttribute('y', r.z + 0.77);
-      pillTxt.setAttribute('text-anchor', 'middle');
-      pillTxt.setAttribute('class', 'room-2d-pill-txt');
-      pillTxt.textContent = 'Open Inspection';
-      g.appendChild(pillTxt);
 
       g.addEventListener('click', () => selectRoom(r.sec));
       svg.appendChild(g);
@@ -111,6 +96,7 @@
     window.Building3D = {
       setRoomStatus: updateRoomVisual,
       setRecommended: secId => { recommendedSecId = secId; },
+      setUnlockedRooms: map => { unlockedMap = map || {}; },
       setViewMode: () => {},
       selectRoom
     };
@@ -161,6 +147,11 @@
   sun.shadow.camera.top = 18;
   sun.shadow.camera.bottom = -18;
   scene.add(sun);
+
+  // Hover spotlight that glows brightly over the hovered room
+  const hoverLight = new THREE.PointLight(0x60a5fa, 0, 12, 1.5);
+  hoverLight.position.set(0, 3.2, 0);
+  scene.add(hoverLight);
 
   // Dark Architectural Plinth Base
   const plinth = new THREE.Mesh(
@@ -267,7 +258,9 @@
     const lbl = document.createElement('button');
     lbl.type = 'button';
     lbl.className = 'room-3d-label';
-    lbl.innerHTML = `<span class="lbl-name">${r.short}</span><small id="stat-${r.sec}">0/0</small><span class="lbl-action">Open Inspection</span>`;
+    lbl.innerHTML = `<span class="lbl-name">${r.short}</span><small id="stat-${r.sec}">0/0</small>`;
+    lbl.addEventListener('pointerenter', () => setHoveredRoom(r.sec));
+    lbl.addEventListener('pointerleave', () => setHoveredRoom(null));
     lbl.addEventListener('click', e => {
       e.stopPropagation();
       selectRoom(r.sec);
@@ -317,18 +310,47 @@
     updateAllVisuals();
   }
 
+  function setHoveredRoom(secId) {
+    if (secId && unlockedMap[secId] === false) {
+      hoveredSecId = null;
+      hoverLight.intensity = 0;
+      renderer.domElement.style.cursor = 'not-allowed';
+      updateAllVisuals();
+      return;
+    }
+    hoveredSecId = secId;
+    if (secId) {
+      const mesh = roomMeshes.find(m => m.userData.room.sec === secId);
+      if (mesh) {
+        const r = mesh.userData.room;
+        hoverLight.position.set(r.x, 3.0, r.z);
+        hoverLight.intensity = 1.85;
+      }
+      renderer.domElement.style.cursor = 'pointer';
+    } else {
+      hoverLight.intensity = 0;
+      renderer.domElement.style.cursor = 'default';
+    }
+    updateAllVisuals();
+  }
+
   function updateAllVisuals() {
     roomMeshes.forEach(mesh => {
       const r = mesh.userData.room;
       const st = roomStatuses[r.sec] || 'not-started';
+      const unlocked = unlockedMap[r.sec] !== false;
       const override = STATUS_OVERRIDES[st];
 
       mesh.material.color.setHex(override ? override.floor : r.baseHex);
       mesh.userData.edgeLine.material.color.setHex(override ? override.edge : 0x475569);
 
+      const isHovered = r.sec === hoveredSecId && unlocked;
       const isSelected = r.sec === selectedSecId;
       const isRec = r.sec === recommendedSecId && st !== 'completed';
-      if (isSelected) {
+      if (isHovered) {
+        mesh.material.emissive.setHex(0x38bdf8);
+        mesh.material.emissiveIntensity = 0.42;
+      } else if (isSelected) {
         mesh.material.emissive.setHex(0x2563eb);
         mesh.material.emissiveIntensity = 0.28;
       } else if (st === 'editing') {
@@ -352,31 +374,26 @@
         lbl.classList.toggle('is-editing', st === 'editing');
         lbl.classList.toggle('is-recommended', isRec);
         lbl.classList.toggle('is-selected', isSelected);
-        const actionEl = lbl.querySelector('.lbl-action');
-        if (actionEl) {
-          actionEl.textContent = st === 'completed' ? 'Edit Inspection' : (st === 'editing' ? 'Editing...' : 'Open Inspection');
-        }
+        lbl.classList.toggle('is-hovered', isHovered);
+        lbl.classList.toggle('is-locked', !unlocked);
       }
     });
 
     document.querySelectorAll('.room-2d-zone').forEach(el => {
       const sec = el.dataset.sec;
       const st = roomStatuses[sec] || 'not-started';
-      el.classList.remove('not-started', 'in-progress', 'completed', 'editing', 'recommended', 'selected');
+      const unlocked = unlockedMap[sec] !== false;
+      el.classList.remove('not-started', 'in-progress', 'completed', 'editing', 'recommended', 'selected', 'locked');
       el.classList.add(st);
+      if (!unlocked) el.classList.add('locked');
       if (sec === recommendedSecId && st !== 'completed') el.classList.add('recommended');
       if (sec === selectedSecId) el.classList.add('selected');
-      const pillTxt = el.querySelector('.room-2d-pill-txt');
-      if (pillTxt) {
-        pillTxt.textContent = st === 'completed' ? 'Edit Inspection' : (st === 'editing' ? 'Editing...' : 'Open Inspection');
-      }
     });
   }
 
   // Raycasting for hover & click
   const raycaster = new THREE.Raycaster();
   const mouse = new THREE.Vector2();
-  let hoveredMesh = null;
 
   renderer.domElement.addEventListener('pointermove', e => {
     const rect = renderer.domElement.getBoundingClientRect();
@@ -385,20 +402,12 @@
     raycaster.setFromCamera(mouse, camera);
     const hits = raycaster.intersectObjects(roomMeshes);
 
-    if (hoveredMesh && (!hits.length || hits[0].object !== hoveredMesh)) {
-      hoveredMesh = null;
-      renderer.domElement.style.cursor = controls.enabled ? 'grab' : 'default';
-      updateAllVisuals();
-    }
-    if (hits.length) {
-      hoveredMesh = hits[0].object;
-      renderer.domElement.style.cursor = 'pointer';
-      if (hoveredMesh.userData.room.sec !== selectedSecId) {
-        hoveredMesh.material.emissive.setHex(0x2563eb);
-        hoveredMesh.material.emissiveIntensity = 0.16;
-      }
+    const hitSec = hits.length ? hits[0].object.userData.room.sec : null;
+    if (hitSec !== hoveredSecId) {
+      setHoveredRoom(hitSec);
     }
   });
+  renderer.domElement.addEventListener('pointerleave', () => setHoveredRoom(null));
 
   let downPos = { x: 0, y: 0 };
   renderer.domElement.addEventListener('pointerdown', e => {
@@ -448,28 +457,35 @@
   function animate() {
     requestAnimationFrame(animate);
     if (controls.enabled) controls.update();
-    renderer.render(scene, camera);
 
     const w = container.clientWidth;
     const h = container.clientHeight;
-    if (w && h) {
-      roomMeshes.forEach(mesh => {
-        const r = mesh.userData.room;
-        const pos = new THREE.Vector3(r.x, 1.45, r.z);
+    roomMeshes.forEach(mesh => {
+      const r = mesh.userData.room;
+      const isHovered = r.sec === hoveredSecId && unlockedMap[r.sec] !== false;
+      const targetY = isHovered ? 0.48 : 0.07;
+      mesh.position.y += (targetY - mesh.position.y) * 0.22;
+
+      if (w && h) {
+        const pos = new THREE.Vector3(r.x, mesh.position.y + 1.38, r.z);
         pos.project(camera);
         const x = (pos.x * 0.5 + 0.5) * w;
         const y = (-pos.y * 0.5 + 0.5) * h;
         const lbl = mesh.userData.labelEl;
-        lbl.style.transform = `translate(-50%, -50%) translate(${x}px, ${y}px)`;
+        const scale = isHovered ? ' scale(1.09)' : '';
+        lbl.style.transform = `translate(-50%, -50%) translate(${x}px, ${y}px)${scale}`;
         lbl.style.display = pos.z < 1 ? 'flex' : 'none';
-      });
-    }
+      }
+    });
+
+    renderer.render(scene, camera);
   }
   requestAnimationFrame(animate);
 
   window.Building3D = {
     setRoomStatus: updateRoomVisual,
     setRecommended: secId => { recommendedSecId = secId; updateAllVisuals(); },
+    setUnlockedRooms: map => { unlockedMap = map || {}; updateAllVisuals(); },
     setViewMode,
     selectRoom
   };

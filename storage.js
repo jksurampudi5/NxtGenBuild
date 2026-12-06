@@ -90,6 +90,13 @@
     return null;
   }
 
+  function isRoomUnlocked(sec, sections, state) {
+    const info = getRoomStatus(sec, state);
+    if (info.status === 'completed' || info.status === 'editing') return true;
+    const nextSec = getNextRecommendedSection(sections, state);
+    return !nextSec || nextSec.id === sec.id;
+  }
+
   function computeDashboardStats(sections, state) {
     let totalPoints = 0, answered = 0, ok = 0, nok = 0, na = 0;
     let completedRooms = 0, inProgressRooms = 0, notStartedRooms = 0;
@@ -152,6 +159,7 @@
     saveState,
     getRoomStatus,
     getNextRecommendedSection,
+    isRoomUnlocked,
     computeDashboardStats,
     compressImageFile
   };
