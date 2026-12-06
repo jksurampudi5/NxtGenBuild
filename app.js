@@ -16,20 +16,21 @@
     'Flat ready for handover within approved project scope'
   ];
 
-  // Bind Project Metadata Inputs
+  // Optional Project Metadata Inputs (null-safe when hidden from topbar)
   const towerSelect = document.getElementById('towerSelect');
   const flatInput = document.getElementById('flatInput');
   const dateInput = document.getElementById('dateInput');
   const inspectorInput = document.getElementById('inspectorInput');
   const saveIndicator = document.getElementById('saveIndicator');
 
-  towerSelect.value = state.meta.tower || 'TOWER A';
-  flatInput.value = state.meta.flat || 'F05';
-  dateInput.value = state.meta.date || new Date().toISOString().slice(0, 10);
-  inspectorInput.value = state.meta.inspector || '';
+  if (towerSelect) towerSelect.value = state.meta.tower || 'TOWER A';
+  if (flatInput) flatInput.value = state.meta.flat || 'F05';
+  if (dateInput) dateInput.value = state.meta.date || new Date().toISOString().slice(0, 10);
+  if (inspectorInput) inspectorInput.value = state.meta.inspector || '';
 
   function persist() {
     const res = Storage.saveState(state);
+    if (!saveIndicator) return;
     if (res.ok) {
       const t = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
       saveIndicator.textContent = `Saved ${t}`;
@@ -42,12 +43,12 @@
     }
   }
 
-  [towerSelect, flatInput, dateInput, inspectorInput].forEach(el => {
+  [towerSelect, flatInput, dateInput, inspectorInput].filter(Boolean).forEach(el => {
     el.addEventListener('input', () => {
-      state.meta.tower = towerSelect.value;
-      state.meta.flat = flatInput.value.trim();
-      state.meta.date = dateInput.value;
-      state.meta.inspector = inspectorInput.value.trim();
+      if (towerSelect) state.meta.tower = towerSelect.value;
+      if (flatInput) state.meta.flat = flatInput.value.trim();
+      if (dateInput) state.meta.date = dateInput.value;
+      if (inspectorInput) state.meta.inspector = inspectorInput.value.trim();
       persist();
       renderSnagRegister();
     });
@@ -493,10 +494,10 @@
   function handleResetAll() {
     if (!window.confirm('Reset all inspection responses, snags, and QC clearance back to zero?')) return;
     state = Storage.resetState();
-    towerSelect.value = state.meta.tower;
-    flatInput.value = state.meta.flat;
-    dateInput.value = state.meta.date;
-    inspectorInput.value = state.meta.inspector;
+    if (towerSelect) towerSelect.value = state.meta.tower;
+    if (flatInput) flatInput.value = state.meta.flat;
+    if (dateInput) dateInput.value = state.meta.date;
+    if (inspectorInput) inspectorInput.value = state.meta.inspector;
     document.getElementById('roomModal').classList.add('hidden');
     window.Building3D?.setViewMode(document.getElementById('viewModeSelect')?.value || '3d');
     refreshAll();
