@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NxtGen Build — Predelivery Inspection & Snag Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="Logo.png" alt="NxtGen Build Logo" />
+      <div>
+        <h1>NxtGen Build — Predelivery Inspection</h1>
+        <p>VERTEX 33 WEST · 171-Point Flat Handover & Snag Register</p>
+      </div>
+    </div>
+    <div class="meta-bar">
+      <select id="towerSelect" aria-label="Tower">
+        <option value="TOWER A">TOWER A</option>
+        <option value="TOWER B">TOWER B</option>
+        <option value="TOWER C">TOWER C</option>
+      </select>
+      <input id="flatInput" type="text" placeholder="Flat No. (e.g. F05)" value="F05" size="12" />
+      <input id="dateInput" type="date" />
+      <button class="btn btn-primary" onclick="window.print()">Print / Export PDF</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="inspection">1. Interactive Building & Checklist</button>
+    <button class="tab" data-tab="snags">2. Snag Register (<span id="snagCountTab">0</span>)</button>
+    <button class="tab" data-tab="clearance">3. Summary & Final QC Clearance</button>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: INTERACTIVE DIAGRAM + CHECKLIST -->
+    <section id="tab-inspection" class="panel">
+      <div class="workspace">
+        <div class="diagram-card">
+          <h2>Interactive Flat / Building Diagram</h2>
+          <p class="diagram-hint">Click any room or zone to inspect its checklist items.</p>
+          <svg id="floorplan" viewBox="0 0 420 460" xmlns="http://www.w3.org/2000/svg">
+            <!-- Living Room -->
+            <rect class="room-zone active" data-sec="sec-2" x="15" y="15" width="220" height="150" rx="4" />
+            <text class="room-label" x="25" y="35">2. LIVING ROOM</text>
+            <text class="room-stat" id="stat-sec-2" x="25" y="50">0/15</text>
+
+            <!-- Entrance / Main Door -->
+            <rect class="room-zone" data-sec="sec-1" x="15" y="170" width="95" height="65" rx="4" />
+            <text class="room-label" x="22" y="192">1. ENTRANCE</text>
+            <text class="room-stat" id="stat-sec-1" x="22" y="207">0/9</text>
+
+            <!-- Kitchen -->
+            <rect class="room-zone" data-sec="sec-6" x="240" y="15" width="165" height="110" rx="4" />
+            <text class="room-label" x="250" y="35">6. KITCHEN</text>
+            <text class="room-stat" id="stat-sec-6" x="250" y="50">0/15</text>
+
+            <!-- Utility / Balcony -->
+            <rect class="room-zone" data-sec="sec-7" x="240" y="130" width="165" height="65" rx="4" />
+            <text class="room-label" x="250" y="152">7. UTILITY / BALCONY</text>
+            <text class="room-stat" id="stat-sec-7" x="250" y="167">0/14</text>
+
+            <!-- Master Bedroom -->
+            <rect class="room-zone" data-sec="sec-3" x="15" y="240" width="190" height="120" rx="4" />
+            <text class="room-label" x="25" y="262">3. MASTER BEDROOM</text>
+            <text class="room-stat" id="stat-sec-3" x="25" y="277">0/15</text>
+
+            <!-- Master Toilet -->
+            <rect class="room-zone" data-sec="sec-9" x="115" y="170" width="120" height="65" rx="4" />
+            <text class="room-label" x="122" y="192">9. MASTER TOILET</text>
+            <text class="room-stat" id="stat-sec-9" x="122" y="207">0/16</text>
+
+            <!-- Bedroom 2 -->
+            <rect class="room-zone" data-sec="sec-4" x="210" y="200" width="195" height="90" rx="4" />
+            <text class="room-label" x="220" y="222">4. BEDROOM 2</text>
+            <text class="room-stat" id="stat-sec-4" x="220" y="237">0/15</text>
+
+            <!-- Bedroom 3 -->
+            <rect class="room-zone" data-sec="sec-5" x="210" y="295" width="195" height="65" rx="4" />
+            <text class="room-label" x="220" y="317">5. BEDROOM 3</text>
+            <text class="room-stat" id="stat-sec-5" x="220" y="332">0/15</text>
+
+            <!-- Common Toilet -->
+            <rect class="room-zone" data-sec="sec-8" x="15" y="365" width="130" height="80" rx="4" />
+            <text class="room-label" x="25" y="387">8. COMMON TOILET</text>
+            <text class="room-stat" id="stat-sec-8" x="25" y="402">0/16</text>
+
+            <!-- MEP / Electrical / Plumbing -->
+            <rect class="room-zone" data-sec="sec-10" x="150" y="365" width="125" height="80" rx="4" />
+            <text class="room-label" x="158" y="387">10-11. MEP</text>
+            <text class="room-stat" id="stat-sec-10" x="158" y="402">Electrical &amp; Plumbing</text>
+
+            <!-- Final Cleaning -->
+            <rect class="room-zone" data-sec="sec-12" x="280" y="365" width="125" height="80" rx="4" />
+            <text class="room-label" x="288" y="387">12. FINAL</text>
+            <text class="room-stat" id="stat-sec-12" x="288" y="402">Cleaning &amp; Handover</text>
+          </svg>
+
+          <div class="summary-strip">
+            <div class="stat-box"><div class="num" id="sumTotal">171</div><div class="lbl">Total</div></div>
+            <div class="stat-box"><div class="num" style="color:var(--ok)" id="sumOk">0</div><div class="lbl">OK</div></div>
+            <div class="stat-box"><div class="num" style="color:var(--nok)" id="sumNok">0</div><div class="lbl">NOK</div></div>
+            <div class="stat-box"><div class="num" style="color:var(--na)" id="sumNa">0</div><div class="lbl">NA</div></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="checklist-header">
+            <h2 id="activeSectionTitle">2. LIVING ROOM</h2>
+            <select id="sectionSelect" aria-label="Jump to section"></select>
+          </div>
+          <div id="checklistItems"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SNAG REGISTER -->
+    <section id="tab-snags" class="panel hidden">
+      <h2>Flat-Wise Snag Register</h2>
+      <p class="diagram-hint">Every item marked <strong>NOK</strong> is automatically logged here. QC must physically re-inspect before marking Closed.</p>
+      <table class="snag-table">
+        <thead>
+          <tr>
+            <th>Snag ID</th>
+            <th>Room / Area</th>
+            <th>Point</th>
+            <th>Remarks / Exact Location</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="snagTableBody"></tbody>
+      </table>
+    </section>
+
+    <!-- TAB 3: FINAL QC CLEARANCE -->
+    <section id="tab-clearance" class="panel hidden">
+      <h2>13. Flat-Wise Snag Summary & 14. Final QC Clearance</h2>
+      <div class="summary-strip" style="max-width:600px;margin-bottom:20px;">
+        <div class="stat-box"><div class="num" id="qcTotalSnags">0</div><div class="lbl">Total Snags</div></div>
+        <div class="stat-box"><div class="num" id="qcPending">0</div><div class="lbl">Pending</div></div>
+        <div class="stat-box"><div class="num" id="qcClosed">0</div><div class="lbl">Closed by QC</div></div>
+        <div class="stat-box"><div class="num" id="qcProgress">0%</div><div class="lbl">Inspected</div></div>
+      </div>
+      <div id="qcChecklist"></div>
+    </section>
+  </main>
+
+  <script src="checklist-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
