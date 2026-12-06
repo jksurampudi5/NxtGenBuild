@@ -105,10 +105,9 @@
   scene.background = new THREE.Color(0xe9eef5);
 
   const camera = new THREE.PerspectiveCamera(38, Math.max(container.clientWidth, 300) / Math.max(container.clientHeight, 300), 0.1, 200);
-  const DEFAULT_CAM = new THREE.Vector3(0.8, 23.5, 6.5);
-  const DEFAULT_TARGET = new THREE.Vector3(0.8, 0, 0.5);
+  const DEFAULT_CAM = new THREE.Vector3(0.8, 24.5, 5.2);
+  const DEFAULT_TARGET = new THREE.Vector3(0.8, 0, 0.4);
   camera.position.copy(DEFAULT_CAM);
-  camera.lookAt(DEFAULT_TARGET);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
   renderer.setSize(container.clientWidth, container.clientHeight);
@@ -125,6 +124,8 @@
   controls.minPolarAngle = 0.25;
   controls.minDistance = 10;
   controls.maxDistance = 42;
+  controls.update();
+  camera.lookAt(DEFAULT_TARGET);
   controls.enabled = false; // Locked by default in Dollhouse mode so building does NOT move!
 
   // Balanced Lighting so colors remain rich and never washed out
