@@ -150,8 +150,25 @@
     `).join('');
   }
 
+  function openModal(secId) {
+    setActiveSection(secId);
+    document.getElementById('roomModal').classList.remove('hidden');
+  }
+
+  function closeModal() {
+    document.getElementById('roomModal').classList.add('hidden');
+  }
+
   document.querySelectorAll('.room-zone').forEach(el => {
-    el.addEventListener('click', () => setActiveSection(el.dataset.sec));
+    el.addEventListener('click', () => openModal(el.dataset.sec));
+  });
+
+  document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+  document.getElementById('roomModal').addEventListener('click', e => {
+    if (e.target.id === 'roomModal') closeModal();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeModal();
   });
 
   sectionSelect.addEventListener('change', e => setActiveSection(e.target.value));
@@ -200,6 +217,21 @@
         document.getElementById(`tab-${id}`).classList.toggle('hidden', id !== target);
       });
     });
+  });
+
+  let zoomLevel = 1;
+  const floorplanSvg = document.getElementById('floorplan');
+  document.getElementById('zoomInBtn').addEventListener('click', () => {
+    zoomLevel = Math.min(2, +(zoomLevel + 0.15).toFixed(2));
+    floorplanSvg.style.transform = `scale(${zoomLevel})`;
+  });
+  document.getElementById('zoomOutBtn').addEventListener('click', () => {
+    zoomLevel = Math.max(0.7, +(zoomLevel - 0.15).toFixed(2));
+    floorplanSvg.style.transform = `scale(${zoomLevel})`;
+  });
+  document.getElementById('zoomResetBtn').addEventListener('click', () => {
+    zoomLevel = 1;
+    floorplanSvg.style.transform = 'scale(1)';
   });
 
   populateSectionSelect();
