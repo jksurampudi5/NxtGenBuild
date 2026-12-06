@@ -45,44 +45,24 @@
     doc.setTextColor(255, 255, 255);
     doc.setFontSize(20);
     doc.setFont(undefined, 'bold');
-    doc.text('NxtGen Build', 46, 18);
+    doc.text('NxtGen Build', 46, 20);
     doc.setFontSize(11);
     doc.setFont(undefined, 'normal');
-    doc.text('Predelivery Inspection & Handover Report', 46, 26);
-    doc.setFontSize(9.5);
-    doc.setTextColor(148, 163, 184);
-    doc.text('PROJECT: VERTEX 33 WEST  |  171-POINT FLAT HANDOVER & SNAG REGISTER', 46, 33);
+    doc.text('Predelivery Inspection Report', 46, 28);
 
-    // Project Info Box
+    // Overall Inspection Summary
     doc.setTextColor(15, 23, 42);
     doc.setFontSize(12);
     doc.setFont(undefined, 'bold');
-    doc.text('Property & Inspection Details', 14, 54);
+    doc.text('Overall Inspection Summary', 14, 54);
 
     doc.autoTable({
       startY: 58,
       theme: 'grid',
-      styles: { fontSize: 9.5, cellPadding: 3 },
-      headStyles: { fillColor: [241, 245, 249], textColor: [15, 23, 42], fontStyle: 'bold' },
-      body: [
-        ['Project Name', 'VERTEX 33 WEST', 'Tower', tower],
-        ['Flat Number', flat, 'Inspection Date', date],
-        ['Inspector', inspector, 'Completion', `${stats.answered} / ${stats.totalPoints} (${stats.percent}%)`]
-      ]
-    });
-
-    // Overall Inspection Summary
-    doc.setFontSize(12);
-    doc.setFont(undefined, 'bold');
-    doc.text('Overall Inspection Summary', 14, doc.lastAutoTable.finalY + 12);
-
-    doc.autoTable({
-      startY: doc.lastAutoTable.finalY + 16,
-      theme: 'grid',
       styles: { fontSize: 9.5, cellPadding: 3, halign: 'center' },
       headStyles: { fillColor: [30, 64, 175], textColor: [255, 255, 255] },
-      head: [['Total Points', 'Answered', 'OK', 'NOK (Snags)', 'NA', 'Remaining']],
-      body: [[stats.totalPoints, stats.answered, stats.ok, stats.nok, stats.na, stats.remaining]]
+      head: [['Total Points', 'Answered', 'OK', 'NOK (Snags)', 'Remaining']],
+      body: [[stats.totalPoints, stats.answered, stats.ok, stats.nok, stats.remaining]]
     });
 
     // Room-wise Status Summary
@@ -245,11 +225,11 @@
       doc.setPage(i);
       doc.setFontSize(8);
       doc.setTextColor(100, 116, 139);
-      doc.text(`NxtGen Build · VERTEX 33 WEST · ${tower} / ${flat}`, 14, 290);
+      doc.text('NxtGen Build · Predelivery Inspection Report', 14, 290);
       doc.text(`Page ${i} of ${pageCount}`, 196, 290, { align: 'right' });
     }
 
-    return { doc, filename: `NxtGen_PDI_${tower.replace(/\s+/g, '')}_${flat}_${date}.pdf` };
+    return { doc, filename: `NxtGen_PDI_Report_${date}.pdf` };
   }
 
   window.PDFReport = { buildPdfDoc };
