@@ -20,10 +20,12 @@
     { sec: 'sec-12', short: '12. Final Cleaning',   x: 10.2, z:  5.8, w: 3.0, d: 2.8, type: 'final',    texType: 'tile',     baseHex: 0xdfe6ee }
   ];
 
+  const NEUTRAL_FLOOR = 0xe5e7eb;
   const STATUS_OVERRIDES = {
-    'in-progress': { floor: 0x93c5fd, edge: 0x1d4ed8 },
+    'in-progress': { floor: 0xfef3c7, edge: 0x2563eb },
     'completed':   { floor: 0x86efac, edge: 0x15803d },
-    'editing':     { floor: 0xfde047, edge: 0xb45309 }
+    'editing':     { floor: 0xfde047, edge: 0xb45309 },
+    'active':      { floor: 0xfef9c3, edge: 0x2563eb }
   };
 
   let viewMode = '3d';
@@ -239,6 +241,11 @@
   const hoverLight = new THREE.PointLight(0x60a5fa, 0, 12, 1.5);
   hoverLight.position.set(0, 3.2, 0);
   scene.add(hoverLight);
+
+  // Warm indoor light that illuminates the current active/next room
+  const activeLight = new THREE.PointLight(0xfde68a, 0, 14, 1.3);
+  activeLight.position.set(0, 2.8, 0);
+  scene.add(activeLight);
 
   // Exterior Concrete Foundation Slab & Structural Apron
   const apron = new THREE.Mesh(
@@ -499,33 +506,40 @@
   }
 
   function updateAllVisuals() {
+    let activeRoomObj = null;
     roomMeshes.forEach(mesh => {
       const r = mesh.userData.room;
       const st = roomStatuses[r.sec] || 'not-started';
       const unlocked = unlockedMap[r.sec] !== false;
-      const override = STATUS_OVERRIDES[st];
-
-      mesh.material.color.setHex(override ? override.floor : r.baseHex);
-      mesh.userData.edgeLine.material.color.setHex(override ? override.edge : 0x475569);
-
       const isHovered = r.sec === hoveredSecId && unlocked;
       const isSelected = r.sec === selectedSecId;
       const isRec = r.sec === recommendedSecId && st !== 'completed';
+      if (isRec) activeRoomObj = r;
+
+      let palette = null;
+      if (st === 'completed') palette = STATUS_OVERRIDES.completed;
+      else if (st === 'editing') palette = STATUS_OVERRIDES.editing;
+      else if (st === 'in-progress') palette = STATUS_OVERRIDES['in-progress'];
+      else if (isRec) palette = STATUS_OVERRIDES.active;
+
+      mesh.material.color.setHex(palette ? palette.floor : NEUTRAL_FLOOR);
+      mesh.userData.edgeLine.material.color.setHex(palette ? palette.edge : 0x94a3b8);
+
       if (isHovered) {
         mesh.material.emissive.setHex(0x38bdf8);
         mesh.material.emissiveIntensity = 0.42;
       } else if (isSelected) {
         mesh.material.emissive.setHex(0x2563eb);
-        mesh.material.emissiveIntensity = 0.28;
+        mesh.material.emissiveIntensity = 0.25;
       } else if (st === 'editing') {
         mesh.material.emissive.setHex(0xf59e0b);
-        mesh.material.emissiveIntensity = 0.22;
+        mesh.material.emissiveIntensity = 0.24;
       } else if (st === 'completed') {
         mesh.material.emissive.setHex(0x16a34a);
         mesh.material.emissiveIntensity = 0.14;
-      } else if (st === 'in-progress' || isRec) {
-        mesh.material.emissive.setHex(0x3b82f6);
-        mesh.material.emissiveIntensity = 0.16;
+      } else if (isRec || st === 'in-progress') {
+        mesh.material.emissive.setHex(0xfacc15);
+        mesh.material.emissiveIntensity = 0.22;
       } else {
         mesh.material.emissive.setHex(0x000000);
         mesh.material.emissiveIntensity = 0;
@@ -542,6 +556,12 @@
         lbl.classList.toggle('is-locked', !unlocked);
       }
     });
+
+    if (activeRoomObj) {
+      activeLight.position.set(activeRoomObj.x, 2.8, activeRoomObj.z);
+    } else {
+      activeLight.intensity = 0;
+    }
 
     document.querySelectorAll('.room-2d-zone').forEach(el => {
       const sec = el.dataset.sec;
@@ -621,17 +641,28 @@
     }
   });
 
-  function animate() {
+  function animate(now) {
     requestAnimationFrame(animate);
     if (controls.enabled) controls.update();
 
+    const pulse = 0.5 + 0.5 * Math.sin((now || performance.now()) * 0.005);
     const w = container.clientWidth;
     const h = container.clientHeight;
+    let hasActive = false;
+
     roomMeshes.forEach(mesh => {
       const r = mesh.userData.room;
+      const st = roomStatuses[r.sec] || 'not-started';
+      const isRec = r.sec === recommendedSecId && st !== 'completed';
       const isHovered = r.sec === hoveredSecId && unlockedMap[r.sec] !== false;
       const targetY = isHovered ? 0.48 : 0.07;
       mesh.position.y += (targetY - mesh.position.y) * 0.22;
+
+      if (isRec && !isHovered) {
+        hasActive = true;
+        mesh.material.emissive.setHex(0xfacc15);
+        mesh.material.emissiveIntensity = 0.14 + pulse * 0.26;
+      }
 
       if (w && h) {
         const pos = new THREE.Vector3(r.x, mesh.position.y + 1.38, r.z);
@@ -644,6 +675,10 @@
         lbl.style.display = pos.z < 1 ? 'flex' : 'none';
       }
     });
+
+    if (hasActive) {
+      activeLight.intensity = 1.3 + pulse * 1.3;
+    }
 
     renderer.render(scene, camera);
   }

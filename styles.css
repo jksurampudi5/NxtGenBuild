@@ -359,7 +359,30 @@ body {
 .room-3d-label.is-progress { border-color: #2563eb; background: #eff6ff; box-shadow: 0 0 12px rgba(37, 99, 235, 0.35); }
 .room-3d-label.is-completed { border-color: #16a34a; background: #dcfce7; box-shadow: 0 0 12px rgba(22, 163, 74, 0.35); }
 .room-3d-label.is-editing { border-color: #d97706; background: #fef3c7; box-shadow: 0 0 14px rgba(245, 158, 11, 0.45); }
-.room-3d-label.is-recommended { box-shadow: 0 0 0 2px #3b82f6, 0 0 14px rgba(59, 130, 246, 0.45); }
+@keyframes activeRoomBlink {
+  0%, 100% {
+    box-shadow: 0 0 0 2px #f59e0b, 0 0 12px rgba(250, 204, 21, 0.55);
+    background: #fef9c3;
+  }
+  50% {
+    box-shadow: 0 0 0 3px #2563eb, 0 0 22px rgba(59, 130, 246, 0.75);
+    background: #fffbeb;
+  }
+}
+@keyframes active2dBlink {
+  0%, 100% {
+    fill: #fef08a;
+    filter: drop-shadow(0 0 0.25px rgba(245, 158, 11, 0.65));
+  }
+  50% {
+    fill: #fef9c3;
+    filter: drop-shadow(0 0 0.55px rgba(37, 99, 235, 0.85));
+  }
+}
+.room-3d-label.is-recommended {
+  border-color: #2563eb;
+  animation: activeRoomBlink 1.6s ease-in-out infinite;
+}
 
 .fallback-2d {
   width: 100%;
@@ -405,10 +428,10 @@ body {
   filter: drop-shadow(0 0 0.35px rgba(245, 158, 11, 0.7));
 }
 .room-2d-zone.recommended rect {
-  fill: #dbeafe;
+  fill: #fef9c3;
   stroke: #2563eb;
   stroke-width: 0.14;
-  filter: drop-shadow(0 0 0.35px rgba(37, 99, 235, 0.65));
+  animation: active2dBlink 1.6s ease-in-out infinite;
 }
 .room-2d-zone.selected rect {
   stroke: #1d4ed8;
