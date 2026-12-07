@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nxtgen-pdi-v6';
+const CACHE_NAME = 'nxtgen-pdi-v7';
 const APP_SHELL = [
   './',
   './index.html',

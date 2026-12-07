@@ -271,7 +271,16 @@ getRedirectResult(auth).catch(err => {
   if (err) setAuthMessage(friendlyAuthError(err), 'error');
 });
 
+let authResolved = false;
+const authSessionTimeout = setTimeout(() => {
+  if (!authResolved) {
+    showSignedOutUI();
+  }
+}, 3500);
+
 onAuthStateChanged(auth, async user => {
+  authResolved = true;
+  clearTimeout(authSessionTimeout);
   currentUser = user;
   if (user) {
     showSignedInUI(user);
