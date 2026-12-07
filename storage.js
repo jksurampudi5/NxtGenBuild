@@ -55,14 +55,23 @@
     }
   }
 
+  function isSubmittedStatus(status) {
+    return status === 'completed' || status === 'has-snags';
+  }
+
   function getRawRoomStatus(sec, state) {
     const total = sec.items.length;
     let answered = 0;
-    let ok = 0, nok = 0, na = 0;
+    let ok = 0, nok = 0, na = 0, unresolvedNok = 0;
     sec.items.forEach(item => {
-      const st = state.items[item.sno]?.status;
+      const entry = state.items[item.sno];
+      const st = entry?.status;
       if (st === 'OK') { ok++; answered++; }
-      else if (st === 'NOK') { nok++; answered++; }
+      else if (st === 'NOK') {
+        nok++;
+        answered++;
+        if (entry.qcStatus !== 'Closed by QC') unresolvedNok++;
+      }
       else if (st === 'NA') { na++; answered++; }
     });
 
@@ -74,22 +83,22 @@
     if (isEditing) {
       status = 'editing';
     } else if (isSubmitted && isAllAnswered) {
-      status = 'completed';
+      status = unresolvedNok > 0 ? 'has-snags' : 'completed';
     } else if (answered > 0) {
-      status = 'in-progress';
+      status = unresolvedNok > 0 ? 'has-snags' : 'in-progress';
     }
 
-    return { status, answered, total, ok, nok, na };
+    return { status, answered, total, ok, nok, na, unresolvedNok };
   }
 
   function getRoomStatus(sec, state) {
     const raw = getRawRoomStatus(sec, state);
     const allSecs = (typeof window !== 'undefined' && window.CHECKLIST_SECTIONS) || [];
     const idx = allSecs.findIndex(s => s.id === sec.id);
-    if (idx > 0 && raw.status === 'completed') {
+    if (idx > 0 && isSubmittedStatus(raw.status)) {
       for (let i = 0; i < idx; i++) {
-        if (getRawRoomStatus(allSecs[i], state).status !== 'completed') {
-          return { ...raw, status: raw.answered > 0 ? 'in-progress' : 'not-started' };
+        if (!isSubmittedStatus(getRawRoomStatus(allSecs[i], state).status)) {
+          return { ...raw, status: raw.answered > 0 ? (raw.unresolvedNok > 0 ? 'has-snags' : 'in-progress') : 'not-started' };
         }
       }
     }
@@ -99,14 +108,14 @@
   function getNextRecommendedSection(sections, state) {
     for (const sec of sections) {
       const info = getRoomStatus(sec, state);
-      if (info.status !== 'completed') return sec;
+      if (!state.submittedRooms[sec.id] || info.answered < info.total) return sec;
     }
     return null;
   }
 
   function isRoomUnlocked(sec, sections, state) {
     const info = getRoomStatus(sec, state);
-    if (info.status === 'completed' || info.status === 'editing') return true;
+    if (isSubmittedStatus(info.status) || info.status === 'editing') return true;
     const nextSec = getNextRecommendedSection(sections, state);
     return !nextSec || nextSec.id === sec.id;
   }
@@ -122,8 +131,8 @@
       ok += r.ok;
       nok += r.nok;
       na += r.na;
-      if (r.status === 'completed') completedRooms++;
-      else if (r.status === 'in-progress' || r.status === 'editing') inProgressRooms++;
+      if (isSubmittedStatus(r.status) && state.submittedRooms[sec.id] && r.answered === r.total) completedRooms++;
+      else if (r.answered > 0 || r.status === 'editing') inProgressRooms++;
       else notStartedRooms++;
     });
 

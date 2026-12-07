@@ -24,6 +24,7 @@
   const STATUS_OVERRIDES = {
     'in-progress': { floor: 0xfde047, edge: 0x3b82f6 },
     'completed':   { floor: 0x22c55e, edge: 0x4ade80 },
+    'has-snags':   { floor: 0xef4444, edge: 0xf87171 },
     'editing':     { floor: 0xf59e0b, edge: 0xfbbf24 },
     'active':      { floor: 0xfef08a, edge: 0x60a5fa }
   };
@@ -513,11 +514,12 @@
       const unlocked = unlockedMap[r.sec] !== false;
       const isHovered = r.sec === hoveredSecId && unlocked;
       const isSelected = r.sec === selectedSecId;
-      const isRec = r.sec === recommendedSecId && st !== 'completed';
+      const isRec = r.sec === recommendedSecId && st !== 'completed' && st !== 'has-snags';
       if (isRec) activeRoomObj = r;
 
       let palette = null;
-      if (st === 'completed') palette = STATUS_OVERRIDES.completed;
+      if (st === 'has-snags') palette = STATUS_OVERRIDES['has-snags'];
+      else if (st === 'completed') palette = STATUS_OVERRIDES.completed;
       else if (st === 'editing') palette = STATUS_OVERRIDES.editing;
       else if (st === 'in-progress') palette = STATUS_OVERRIDES['in-progress'];
       else if (isRec) palette = STATUS_OVERRIDES.active;
@@ -526,8 +528,11 @@
       mesh.userData.edgeLine.material.color.setHex(palette ? palette.edge : 0x94a3b8);
 
       if (isHovered) {
-        mesh.material.emissive.setHex(0x38bdf8);
-        mesh.material.emissiveIntensity = 0.42;
+        mesh.material.emissive.setHex(st === 'has-snags' ? 0xf87171 : 0x38bdf8);
+        mesh.material.emissiveIntensity = 0.45;
+      } else if (st === 'has-snags') {
+        mesh.material.emissive.setHex(0xdc2626);
+        mesh.material.emissiveIntensity = 0.34;
       } else if (isSelected) {
         mesh.material.emissive.setHex(0x2563eb);
         mesh.material.emissiveIntensity = 0.25;
@@ -548,6 +553,7 @@
       const lbl = mesh.userData.labelEl;
       if (lbl) {
         lbl.classList.toggle('is-completed', st === 'completed');
+        lbl.classList.toggle('is-snags', st === 'has-snags');
         lbl.classList.toggle('is-progress', st === 'in-progress');
         lbl.classList.toggle('is-editing', st === 'editing');
         lbl.classList.toggle('is-recommended', isRec);
@@ -567,10 +573,10 @@
       const sec = el.dataset.sec;
       const st = roomStatuses[sec] || 'not-started';
       const unlocked = unlockedMap[sec] !== false;
-      el.classList.remove('not-started', 'in-progress', 'completed', 'editing', 'recommended', 'selected', 'locked');
+      el.classList.remove('not-started', 'in-progress', 'completed', 'has-snags', 'editing', 'recommended', 'selected', 'locked');
       el.classList.add(st);
       if (!unlocked) el.classList.add('locked');
-      if (sec === recommendedSecId && st !== 'completed') el.classList.add('recommended');
+      if (sec === recommendedSecId && st !== 'completed' && st !== 'has-snags') el.classList.add('recommended');
       if (sec === selectedSecId) el.classList.add('selected');
     });
   }
@@ -653,12 +659,15 @@
     roomMeshes.forEach(mesh => {
       const r = mesh.userData.room;
       const st = roomStatuses[r.sec] || 'not-started';
-      const isRec = r.sec === recommendedSecId && st !== 'completed';
+      const isRec = r.sec === recommendedSecId && st !== 'completed' && st !== 'has-snags';
       const isHovered = r.sec === hoveredSecId && unlockedMap[r.sec] !== false;
       const targetY = isHovered ? 0.48 : 0.07;
       mesh.position.y += (targetY - mesh.position.y) * 0.22;
 
-      if (isRec && !isHovered) {
+      if (st === 'has-snags' && !isHovered) {
+        mesh.material.emissive.setHex(0xef4444);
+        mesh.material.emissiveIntensity = 0.24 + pulse * 0.34;
+      } else if (isRec && !isHovered) {
         hasActive = true;
         mesh.material.emissive.setHex(0xfacc15);
         mesh.material.emissiveIntensity = 0.14 + pulse * 0.26;
