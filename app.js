@@ -387,8 +387,11 @@
       window.Building3D?.setRoomStatus(sec.id, r.status);
       const stat3d = document.getElementById(`stat-${sec.id}`);
       const stat2d = document.getElementById(`stat2d-${sec.id}`);
-      if (stat3d) stat3d.textContent = unlockedMap[sec.id] ? `${r.answered}/${r.total}` : `${r.answered}/${r.total} 🔒`;
-      if (stat2d) stat2d.textContent = unlockedMap[sec.id] ? `${r.answered}/${r.total}` : `${r.answered}/${r.total} 🔒`;
+      const statText = unlockedMap[sec.id]
+        ? `${r.answered}/${r.total}${r.unresolvedNok > 0 ? ` · ${r.unresolvedNok} NOK` : ''}`
+        : `${r.answered}/${r.total} 🔒`;
+      if (stat3d) stat3d.textContent = statText;
+      if (stat2d) stat2d.textContent = statText;
     });
     window.Building3D?.setUnlockedRooms(unlockedMap);
     window.Building3D?.setRecommended(nextSec ? nextSec.id : null);
