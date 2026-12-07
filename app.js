@@ -136,6 +136,7 @@
             <div class="status-pills segmented-toggle">
               <button type="button" class="pill ok ${entry.status === 'OK' ? 'active' : ''}" data-sno="${item.sno}" data-status="OK" title="OK — Accepted">OK</button>
               <button type="button" class="pill nok ${entry.status === 'NOK' ? 'active' : ''}" data-sno="${item.sno}" data-status="NOK" title="NOK — Not OK">NOK</button>
+              <button type="button" class="pill na ${entry.status === 'NA' ? 'active' : ''}" data-sno="${item.sno}" data-status="NA" title="NA — Not Applicable">NA</button>
             </div>
           </div>
 
@@ -206,7 +207,7 @@
 
     if (missing.length || invalidNok.length) {
       const msgs = [];
-      if (missing.length) msgs.push(`Select OK or NOK for item(s): #${missing.slice(0, 5).join(', #')}${missing.length > 5 ? '...' : ''}`);
+      if (missing.length) msgs.push(`Select OK, NOK, or NA for item(s): #${missing.slice(0, 5).join(', #')}${missing.length > 5 ? '...' : ''}`);
       if (invalidNok.length) msgs.push(`Add a comment describing the fix needed for NOK item(s): #${invalidNok.join(', #')}`);
       alertBox.textContent = msgs.join(' · ');
       alertBox.classList.remove('hidden');
@@ -234,7 +235,7 @@
     if (!sec) return;
     sec.items.forEach(item => {
       const existing = state.items[item.sno];
-      if (!existing || !existing.status || existing.status === 'NA') {
+      if (!existing || !existing.status) {
         state.items[item.sno] = { status: 'OK', remarks: '', snagId: '', location: '', qcStatus: 'Pending' };
       }
     });
