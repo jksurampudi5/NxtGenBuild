@@ -221,6 +221,7 @@
 
     document.getElementById('roomModal').classList.add('hidden');
     refreshAll();
+    window.NxtGenAuth?.trackUsage('room_submitted');
 
     const nextSec = Storage.getNextRecommendedSection(sections, state);
     if (nextSec) {
@@ -461,6 +462,7 @@
       currentPdfUrl = URL.createObjectURL(blob);
       document.getElementById('pdfPreviewFrame').src = currentPdfUrl;
       document.getElementById('pdfModal').classList.remove('hidden');
+      window.NxtGenAuth?.trackUsage('pdf_export');
     } catch (err) {
       showToast(err.message || 'Unable to generate PDF; falling back to browser print.');
       window.print();
@@ -510,6 +512,10 @@
 
   document.getElementById('resetAllBtn')?.addEventListener('click', handleResetAll);
   document.getElementById('diagramResetBtn')?.addEventListener('click', handleResetAll);
+
+  window.NxtGenApp = {
+    getStats: () => Storage.computeDashboardStats(sections, state)
+  };
 
   refreshAll();
 })();
