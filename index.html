@@ -14,6 +14,47 @@
      crossorigin="anonymous"></script>
 </head>
 <body>
+  <!-- AUTHENTICATION GATE -->
+  <section id="authGate" class="auth-gate" aria-label="Inspector Sign In">
+    <div class="auth-shell">
+      <div class="auth-brand">
+        <img src="Logo.png" alt="NxtGen Build Logo" />
+        <div>
+          <h1>NxtGen Build</h1>
+          <p>Predelivery Inspection</p>
+        </div>
+      </div>
+
+      <div id="authLoadingBox" class="auth-card auth-loading">
+        <div class="auth-spinner" aria-hidden="true"></div>
+        <p>Checking sign-in session…</p>
+      </div>
+
+      <div id="authCard" class="auth-card hidden">
+        <h2 class="auth-welcome-title">Welcome Inspector</h2>
+        <p class="auth-welcome-sub">Sign in with Google for quick one-tap access to your predelivery inspection.</p>
+
+        <div id="authMessage" class="auth-message hidden" role="alert"></div>
+
+        <button id="authGoogleBtn" class="btn auth-google-btn" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.24 1.25-.96 2.31-2.04 3.02l3.3 2.56c1.92-1.77 3.04-4.38 3.04-7.48 0-.72-.06-1.41-.19-2.08H12z"/>
+            <path fill="#34A853" d="M12 22c2.75 0 5.06-.91 6.75-2.46l-3.3-2.56c-.91.61-2.08.97-3.45.97-2.65 0-4.9-1.79-5.7-4.2H2.89v2.64C4.57 19.72 8.01 22 12 22z"/>
+            <path fill="#4A90E2" d="M6.3 13.75A5.99 5.99 0 0 1 6 12c0-.61.11-1.2.3-1.75V7.61H2.89A9.98 9.98 0 0 0 2 12c0 1.61.39 3.13 1.08 4.39l3.22-2.64z"/>
+            <path fill="#FBBC05" d="M12 6.05c1.5 0 2.84.52 3.9 1.53l2.92-2.92C17.05 3.02 14.74 2 12 2 8.01 2 4.57 4.28 2.89 7.61l3.41 2.64c.8-2.41 3.05-4.2 5.7-4.2z"/>
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+
+        <p class="auth-footnote">Your session stays signed in automatically.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <div id="appShell" class="hidden">
   <header class="topbar">
     <div class="brand">
       <img src="Logo.png" alt="NxtGen Build Logo" />
@@ -26,6 +67,11 @@
     </div>
 
     <div class="meta-bar">
+      <div id="authUserBox" class="auth-user-box hidden">
+        <span id="authUserLabel" class="auth-user-label">Inspector</span>
+        <span id="authSyncStatus" class="auth-sync-status"></span>
+        <button id="signOutBtn" class="btn btn-sm" type="button" title="Sign out">Sign Out</button>
+      </div>
       <button id="resetAllBtn" class="btn btn-danger-outline" type="button" title="Clear all inspection responses and start fresh">Reset All</button>
       <button id="exportPdfTopBtn" class="btn btn-primary" type="button">Export PDF</button>
     </div>
@@ -36,9 +82,6 @@
     <span>All inspection sections have been completed. Your final inspection report is ready.</span>
     <button id="bannerGeneratePdfBtn" class="btn btn-success" type="button">GENERATE FINAL PDF</button>
   </div>
-
-  <!-- Toast Notification -->
-  <div id="toastBanner" class="toast hidden" role="status" aria-live="polite"></div>
 
   <nav class="tabs">
     <button class="tab active" data-tab="inspection">1. BUILDING DIAGRAM</button>
@@ -251,6 +294,7 @@
       </div>
     </div>
   </div>
+  </div>
 
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -261,6 +305,7 @@
   <script src="building3d.js"></script>
   <script src="pdf-report.js"></script>
   <script src="app.js"></script>
+  <script type="module" src="auth.js"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {

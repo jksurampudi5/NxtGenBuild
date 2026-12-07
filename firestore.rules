@@ -1,0 +1,263 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model (Cloud Firestore Standard Edition - nxtgen-build)
+// ===============================================================
+//
+// This security rules file assumes the following data structures:
+//
+// Collection: users
+// Document ID: {userId} (must match request.auth.uid)
+// Access: Owner-only get/create/update; list and delete explicitly denied
+// Fields:
+//   - uid: string (required, immutable, must equal userId / request.auth.uid)
+//   - email: string (required, <= 254 chars; valid email format or empty string)
+//   - displayName: string (required, <= 120 chars)
+//   - providers: list of strings (optional, <= 5 items, each non-empty string <= 64 chars)
+//   - createdAt: timestamp (required, immutable, must equal request.time on create)
+//   - lastLoginAt: timestamp (required, must equal request.time on create; unchanged or request.time on update)
+//   - lastActiveAt: timestamp (required, must equal request.time on both create and update)
+//   - loginCount: int (required, >= 0)
+//   - pdfExportCount: int (required, >= 0)
+//   - answeredCount: int (optional, >= 0 && <= 171)
+//   - completedRoomsCount: int (optional, >= 0 && <= 12)
+//   - nokCount: int (optional, >= 0 && <= 171)
+//   - lastEvent: string (optional, <= 64 chars)
+//   - appVersion: string (optional, <= 32 chars)
+//
+// Collection: loginLogs
+// Document ID: {logId} (auto-generated or unique client ID)
+// Access: Append-only create for authenticated user's own uid; read, update, and delete explicitly denied
+// Fields:
+//   - uid: string (required, immutable, must equal request.auth.uid)
+//   - email: string (required, <= 254 chars; valid email format or empty string)
+//   - displayName: string (required, <= 120 chars)
+//   - provider: string (required, non-empty <= 64 chars)
+//   - event: string (required, non-empty <= 64 chars, e.g. 'google_login' or 'session_login')
+//   - loginAt: timestamp (required, must equal request.time)
+//   - localTime: string (optional, <= 64 chars)
+//   - appVersion: string (optional, <= 32 chars)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if authenticated user owns the document path
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Verify uid matches authenticated user on create
+    function uidUnchanged() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == request.auth.uid;
+    }
+
+    // Ensure uid field is not modified on update
+    function uidNotModified() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == resource.data.uid;
+    }
+
+    // Validate required fields exist
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate document contains only allowed fields
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate immutable fields have not changed on update
+    function areImmutableFieldsUnchanged(fields) {
+      return request.resource.data.diff(resource.data).unchangedKeys().hasAll(fields);
+    }
+
+    // Validate email format
+    function isValidEmail(email) {
+      return email is string &&
+        email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    // Validate optional string field (if present, must be string within max length)
+    function isValidOptionalString(data, field, maxLen) {
+      return !(field in data) ||
+        (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    // Validate optional integer field within [minVal, maxVal]
+    function isValidOptionalIntRange(data, field, minVal, maxVal) {
+      return !(field in data) ||
+        (data[field] is int && data[field] >= minVal && data[field] <= maxVal);
+    }
+
+    // Validate providers list (max 5 non-empty provider IDs, each <= 64 chars)
+    function isValidProviderList(providers) {
+      return providers is list &&
+        providers.size() <= 5 &&
+        (providers.size() < 1 || (providers[0] is string && providers[0].size() > 0 && providers[0].size() <= 64)) &&
+        (providers.size() < 2 || (providers[1] is string && providers[1].size() > 0 && providers[1].size() <= 64)) &&
+        (providers.size() < 3 || (providers[2] is string && providers[2].size() > 0 && providers[2].size() <= 64)) &&
+        (providers.size() < 4 || (providers[3] is string && providers[3].size() > 0 && providers[3].size() <= 64)) &&
+        (providers.size() < 5 || (providers[4] is string && providers[4].size() > 0 && providers[4].size() <= 64));
+    }
+
+    // ===============================================================
+    // Domain Validators (Used in BOTH create and update)
+    // ===============================================================
+
+    function allowedUserFields() {
+      return [
+        'uid',
+        'email',
+        'displayName',
+        'providers',
+        'createdAt',
+        'lastLoginAt',
+        'lastActiveAt',
+        'loginCount',
+        'pdfExportCount',
+        'answeredCount',
+        'completedRoomsCount',
+        'nokCount',
+        'lastEvent',
+        'appVersion'
+      ];
+    }
+
+    function requiredUserFields() {
+      return [
+        'uid',
+        'email',
+        'displayName',
+        'createdAt',
+        'lastLoginAt',
+        'lastActiveAt',
+        'loginCount',
+        'pdfExportCount'
+      ];
+    }
+
+    function isValidUser(data, userId) {
+      return hasOnlyAllowedFields(allowedUserFields()) &&
+        hasRequiredFields(requiredUserFields()) &&
+        data.uid is string &&
+        data.uid == userId &&
+        data.email is string &&
+        data.email.size() <= 254 &&
+        (data.email.size() == 0 || isValidEmail(data.email)) &&
+        data.displayName is string &&
+        data.displayName.size() <= 120 &&
+        (!('providers' in data) || isValidProviderList(data.providers)) &&
+        data.createdAt is timestamp &&
+        data.lastLoginAt is timestamp &&
+        data.lastActiveAt is timestamp &&
+        data.lastActiveAt == request.time &&
+        data.loginCount is int &&
+        data.loginCount >= 0 &&
+        data.pdfExportCount is int &&
+        data.pdfExportCount >= 0 &&
+        isValidOptionalIntRange(data, 'answeredCount', 0, 171) &&
+        isValidOptionalIntRange(data, 'completedRoomsCount', 0, 12) &&
+        isValidOptionalIntRange(data, 'nokCount', 0, 171) &&
+        isValidOptionalString(data, 'lastEvent', 64) &&
+        isValidOptionalString(data, 'appVersion', 32);
+    }
+
+    function allowedLoginLogFields() {
+      return [
+        'uid',
+        'email',
+        'displayName',
+        'provider',
+        'event',
+        'loginAt',
+        'localTime',
+        'appVersion'
+      ];
+    }
+
+    function requiredLoginLogFields() {
+      return [
+        'uid',
+        'email',
+        'displayName',
+        'provider',
+        'event',
+        'loginAt'
+      ];
+    }
+
+    function isValidLoginLog(data) {
+      return hasOnlyAllowedFields(allowedLoginLogFields()) &&
+        hasRequiredFields(requiredLoginLogFields()) &&
+        data.uid is string &&
+        data.uid == request.auth.uid &&
+        data.email is string &&
+        data.email.size() <= 254 &&
+        (data.email.size() == 0 || isValidEmail(data.email)) &&
+        data.displayName is string &&
+        data.displayName.size() <= 120 &&
+        data.provider is string &&
+        data.provider.size() > 0 &&
+        data.provider.size() <= 64 &&
+        data.event is string &&
+        data.event.size() > 0 &&
+        data.event.size() <= 64 &&
+        data.loginAt is timestamp &&
+        data.loginAt == request.time &&
+        isValidOptionalString(data, 'localTime', 64) &&
+        isValidOptionalString(data, 'appVersion', 32);
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    match /users/{userId} {
+      // Owner may fetch only their own document; list & delete are denied to prevent user enumeration
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow delete: if false;
+
+      allow create: if isOwner(userId) &&
+        uidUnchanged() &&
+        isValidUser(request.resource.data, userId) &&
+        request.resource.data.createdAt == request.time &&
+        request.resource.data.lastLoginAt == request.time;
+
+      allow update: if isOwner(userId) &&
+        uidNotModified() &&
+        isValidUser(request.resource.data, userId) &&
+        areImmutableFieldsUnchanged(['uid', 'createdAt']) &&
+        (('lastLoginAt' in resource.data &&
+          request.resource.data.lastLoginAt == resource.data.lastLoginAt) ||
+         request.resource.data.lastLoginAt == request.time);
+    }
+
+    match /loginLogs/{logId} {
+      // Write-only login audit trail viewable by the project owner in Firebase Console
+      allow read, update, delete: if false;
+
+      allow create: if isAuthenticated() &&
+        uidUnchanged() &&
+        isValidLoginLog(request.resource.data);
+    }
+
+    // Default deny all unmatched paths and subcollections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

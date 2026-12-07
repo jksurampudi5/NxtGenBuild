@@ -1,9 +1,10 @@
-const CACHE_NAME = 'nxtgen-pdi-v2';
+const CACHE_NAME = 'nxtgen-pdi-v6';
 const APP_SHELL = [
   './',
   './index.html',
   './styles.css',
   './app.js',
+  './auth.js',
   './building3d.js',
   './checklist-data.js',
   './storage.js',
