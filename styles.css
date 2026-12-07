@@ -20,6 +20,11 @@
 }
 
 * { box-sizing: border-box; }
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100vw;
+}
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
@@ -208,6 +213,7 @@ body {
 
 .container {
   width: 100%;
+  max-width: 100vw;
   margin: 0 auto 36px;
   padding: 0 18px;
 }
@@ -216,6 +222,9 @@ body {
   border: 1px solid var(--border);
   border-radius: 0 var(--radius) var(--radius) var(--radius);
   padding: 20px;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
 }
 .hidden { display: none !important; }
 
@@ -227,6 +236,10 @@ body {
   flex-wrap: wrap;
   gap: 12px;
   margin-bottom: 10px;
+}
+.diagram-toolbar > div {
+  min-width: 0;
+  max-width: 100%;
 }
 .title-row {
   display: flex;
@@ -316,9 +329,16 @@ body {
 }
 .building-3d-canvas {
   width: 100%;
+  max-width: 100%;
   height: clamp(480px, calc(100vh - 265px), 760px);
   min-height: 460px;
   position: relative;
+}
+.building-3d-canvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
 }
 .labels-overlay {
   position: absolute;
@@ -559,7 +579,7 @@ body {
   gap: 8px;
 }
 @media (max-width: 1024px) {
-  .summary-strip { grid-template-columns: repeat(3, 1fr); }
+  .summary-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 .stat-box {
   border: 1px solid var(--border);
@@ -887,8 +907,31 @@ table.snag-table select {
 .validation-note { margin: 8px 0 0; font-size: 0.82rem; color: var(--nok); font-weight: 600; }
 
 @media (max-width: 720px) {
-  .topbar { padding: 10px 14px; }
-  .container { padding: 0 12px; }
+  .topbar { padding: 10px 12px; gap: 10px; }
+  .brand { min-width: 0; }
+  .brand img { height: 34px; }
+  .brand h1 { font-size: 0.98rem; }
+  .brand p { font-size: 0.72rem; }
+  .meta-bar { width: 100%; justify-content: flex-start; }
+  .tabs { padding: 10px 10px 0; max-width: 100vw; flex-wrap: wrap; gap: 4px; overflow-x: visible; }
+  .tab { padding: 7px 10px; font-size: 0.78rem; }
+  .container { padding: 0 10px; margin-bottom: 24px; }
+  .panel { padding: 12px; }
+  .diagram-hint { font-size: 0.78rem; word-break: break-word; }
+  .status-legend { gap: 8px 12px; font-size: 0.74rem; }
+  .building-3d-canvas { height: clamp(270px, 40vh, 420px); min-height: 260px; }
+  .fallback-2d { min-height: 260px; padding: 6px; }
+  .fallback-svg { height: clamp(260px, 40vh, 420px); }
+  .room-3d-label { font-size: 8px; padding: 2px 5px; border-radius: 5px; }
+  .room-3d-label small { font-size: 7.5px; }
+  .mobile-room-list { gap: 5px; }
+  .room-chip-btn { font-size: 0.72rem; padding: 5px 8px; max-width: 100%; white-space: normal; text-align: left; }
+  .stat-box { min-width: 0; padding: 8px 4px; }
+  .stat-box .lbl { font-size: 0.68rem; }
+  .modal-dialog { max-width: calc(100vw - 16px); max-height: 92dvh; border-radius: 12px; }
+  .modal-header { padding: 12px 14px; flex-wrap: wrap; }
+  .modal-body { padding: 12px 14px; }
+  .modal-footer { padding: 10px 14px; flex-wrap: wrap; gap: 8px; }
   .item-top { flex-direction: column; }
   .snag-grid, .signoff-grid, .clearance-status-grid { grid-template-columns: 1fr; }
 }
