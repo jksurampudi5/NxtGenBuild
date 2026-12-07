@@ -24,7 +24,7 @@ jobs:
       - name: Assemble static site artifact
         run: |
           mkdir -p _site/icons
-          cp index.html styles.css app.js building3d.js checklist-data.js storage.js pdf-report.js Logo.png .nojekyll manifest.webmanifest sw.js _site/
+          cp index.html styles.css app.js auth.js building3d.js checklist-data.js storage.js pdf-report.js Logo.png .nojekyll manifest.webmanifest sw.js _site/
           cp icons/*.png _site/icons/
 
       - name: Setup Pages
