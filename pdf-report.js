@@ -61,8 +61,8 @@
       theme: 'grid',
       styles: { fontSize: 9.5, cellPadding: 3, halign: 'center' },
       headStyles: { fillColor: [30, 64, 175], textColor: [255, 255, 255] },
-      head: [['Total Points', 'Answered', 'OK', 'NOK (Snags)', 'Remaining']],
-      body: [[stats.totalPoints, stats.answered, stats.ok, stats.nok, stats.remaining]]
+      head: [['Total Points', 'Answered', 'OK', 'NOK (Snags)', 'NA', 'Remaining']],
+      body: [[stats.totalPoints, stats.answered, stats.ok, stats.nok, stats.na, stats.remaining]]
     });
 
     // Room-wise Status Summary
