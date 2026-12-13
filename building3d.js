@@ -5,18 +5,19 @@
   if (!container) return;
 
   const ROOMS = [
-    { sec: 'sec-2',  short: '2. Living Room',       x: -5.2, z: -3.6, w: 9.2, d: 6.0, type: 'living',   texType: 'wood',     baseHex: 0xc9a97e },
+    { sec: 'sec-2',  short: '2. Living & Dining',    x: -5.2, z: -3.6, w: 9.2, d: 6.0, type: 'living',   texType: 'wood',     baseHex: 0xc9a97e },
     { sec: 'sec-6',  short: '6. Kitchen',           x:  2.4, z: -3.6, w: 5.8, d: 6.0, type: 'kitchen',  texType: 'tile',     baseHex: 0xcbd5e1 },
-    { sec: 'sec-10', short: '10. Utility',          x:  7.0, z: -3.6, w: 3.2, d: 6.0, type: 'utility',  texType: 'tile',     baseHex: 0xbec9d6 },
-    { sec: 'sec-9',  short: '9. Balcony',           x: 10.2, z: -1.1, w: 3.0, d: 11.0, type: 'balcony', texType: 'stone',    baseHex: 0xb89e84 },
+    { sec: 'sec-10', short: '11. Utility',          x:  7.0, z: -3.6, w: 3.2, d: 6.0, type: 'utility',  texType: 'tile',     baseHex: 0xbec9d6 },
+    { sec: 'sec-9',  short: '10. Balcony',          x: 10.2, z: -1.1, w: 3.0, d: 11.0, type: 'balcony', texType: 'stone',    baseHex: 0xb89e84 },
     { sec: 'sec-1',  short: '1. Entrance',          x: -8.2, z:  1.1, w: 3.2, d: 3.2, type: 'entrance', texType: 'stone',    baseHex: 0xc4b8a6 },
     { sec: 'sec-7',  short: '7. Master Toilet',     x: -4.7, z:  1.1, w: 3.6, d: 3.2, type: 'toilet',   texType: 'bathTile', baseHex: 0x9ec0ca },
-    { sec: 'sec-8',  short: '8. Common Toilet',     x: -0.9, z:  1.1, w: 3.8, d: 3.2, type: 'toilet',   texType: 'bathTile', baseHex: 0x9ec0ca },
-    { sec: 'sec-11', short: '11. Electrical / MEP', x:  4.9, z:  1.1, w: 7.4, d: 3.2, type: 'mep',      texType: 'concrete', baseHex: 0x94a3b8 },
+    { sec: 'sec-8',  short: '8. Children Toilet',   x: -0.9, z:  1.1, w: 3.8, d: 3.2, type: 'toilet',   texType: 'bathTile', baseHex: 0x9ec0ca },
+    { sec: 'sec-guest-toilet', short: '9. Guest Toilet', x: 2.9, z: 1.1, w: 3.6, d: 3.2, type: 'toilet', texType: 'bathTile', baseHex: 0x9ec0ca },
+    { sec: 'sec-11', short: '12. Electrical / MEP', x:  6.7, z:  1.1, w: 3.8, d: 3.2, type: 'mep',      texType: 'concrete', baseHex: 0x94a3b8 },
     { sec: 'sec-3',  short: '3. Master Bedroom',    x: -6.2, z:  5.0, w: 7.2, d: 4.4, type: 'bedroom',  texType: 'wood',     baseHex: 0xc5a57d },
     { sec: 'sec-4',  short: '4. Children Bedroom',  x:  0.5, z:  5.0, w: 6.0, d: 4.4, type: 'bedroom',  texType: 'wood',     baseHex: 0xc2a27c },
     { sec: 'sec-5',  short: '5. Guest Bedroom',     x:  6.1, z:  5.0, w: 5.0, d: 4.4, type: 'bedroom',  texType: 'wood',     baseHex: 0xc4a47e },
-    { sec: 'sec-12', short: '12. Final Cleaning',   x: 10.2, z:  5.8, w: 3.0, d: 2.8, type: 'final',    texType: 'tile',     baseHex: 0xbec9d6 }
+    { sec: 'sec-12', short: '13. Final Cleaning',   x: 10.2, z:  5.8, w: 3.0, d: 2.8, type: 'final',    texType: 'tile',     baseHex: 0xbec9d6 }
   ];
 
   const OVERLAY_STYLES = {

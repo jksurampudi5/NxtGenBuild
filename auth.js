@@ -94,9 +94,9 @@ function getClampedAppStats() {
       return Math.min(max, Math.max(min, n));
     };
     return {
-      answeredCount: clampInt(raw.answered, 0, 171),
-      completedRoomsCount: clampInt(raw.completedRooms, 0, 12),
-      nokCount: clampInt(raw.nok, 0, 171)
+      answeredCount: clampInt(raw.answered, 0, 189),
+      completedRoomsCount: clampInt(raw.completedRooms, 0, 13),
+      nokCount: clampInt(raw.nok, 0, 189)
     };
   } catch (e) {
     return { answeredCount: 0, completedRoomsCount: 0, nokCount: 0 };

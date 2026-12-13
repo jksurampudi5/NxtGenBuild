@@ -54,7 +54,7 @@ window.CHECKLIST_SECTIONS = [
   {
     "id": "sec-2",
     "number": 2,
-    "title": "LIVING ROOM",
+    "title": "LIVING & DINING Room",
     "items": [
       {
         "sno": 10,
@@ -78,12 +78,12 @@ window.CHECKLIST_SECTIONS = [
       },
       {
         "sno": 14,
-        "point": "Service boxing \u2013 finish",
+        "point": "Service boxing – finish",
         "criteria": "Inspect boxing provided to conceal plumbing / fire pipelines for straightness, alignment, level, surface finish, cracks and dents."
       },
       {
         "sno": 15,
-        "point": "Service boxing \u2013 access and clearance",
+        "point": "Service boxing – access and clearance",
         "criteria": "Confirm boxing does not obstruct required valves, access panels, fire services, maintenance points or other service requirements. Check access panels where provided."
       },
       {
@@ -160,12 +160,12 @@ window.CHECKLIST_SECTIONS = [
       },
       {
         "sno": 29,
-        "point": "Service boxing \u2013 finish",
+        "point": "Service boxing – finish",
         "criteria": "Check boxing concealing plumbing / fire pipelines for alignment, straightness, level, cracks, dents and paint finish."
       },
       {
         "sno": 30,
-        "point": "Service boxing \u2013 access",
+        "point": "Service boxing – access",
         "criteria": "Check that required service access, valves and maintenance points are not concealed or obstructed. Check access panels where provided."
       },
       {
@@ -252,12 +252,12 @@ window.CHECKLIST_SECTIONS = [
       },
       {
         "sno": 46,
-        "point": "Service boxing \u2013 finish",
+        "point": "Service boxing – finish",
         "criteria": "Check boxing concealing plumbing / fire pipelines for alignment, straightness, level, cracks, dents and paint finish."
       },
       {
         "sno": 47,
-        "point": "Service boxing \u2013 access",
+        "point": "Service boxing – access",
         "criteria": "Check that required service access, valves and maintenance points are not concealed or obstructed. Check access panels where provided."
       },
       {
@@ -282,36 +282,41 @@ window.CHECKLIST_SECTIONS = [
       },
       {
         "sno": 52,
+        "point": "Bedroom Door frame finish",
+        "criteria": "Check for dents, scratches, paint / polish defects, damaged edges and unfinished portions"
+      },
+      {
+        "sno": 53,
         "point": "Bedroom door and hardware",
         "criteria": "Check frame and shutter condition, hinges, lock, handle, stopper, clearances and smooth operation."
       },
       {
-        "sno": 53,
+        "sno": 54,
         "point": "Window and glass",
         "criteria": "Check frame alignment, glass condition, locking, handles and opening / closing operation."
       },
       {
-        "sno": 54,
+        "sno": 55,
         "point": "Gasket / beading / silicone",
         "criteria": "Check glass beading and gasket seating, and silicone continuity and adhesion where applicable."
       },
       {
-        "sno": 55,
+        "sno": 56,
         "point": "Electrical switches and sockets",
         "criteria": "Check location, alignment, faceplate fixing and functionality."
       },
       {
-        "sno": 56,
+        "sno": 57,
         "point": "Lights and fan",
         "criteria": "Operate all installed fixtures. Check noise, vibration, fixing and functionality."
       },
       {
-        "sno": 57,
+        "sno": 58,
         "point": "AC provision, if applicable",
         "criteria": "Verify electrical point, drain outlet, sleeve and other provisions against approved drawings."
       },
       {
-        "sno": 58,
+        "sno": 59,
         "point": "Dampness and seepage",
         "criteria": "Inspect corners, ceiling, window edges and walls adjoining toilets for moisture, stains and peeling paint."
       }
@@ -323,87 +328,87 @@ window.CHECKLIST_SECTIONS = [
     "title": "GUEST BEDROOM",
     "items": [
       {
-        "sno": 59,
+        "sno": 60,
         "point": "Wall surface and corners",
         "criteria": "Check all walls and corners for cracks, dents, undulations, rough patches and poor finishing."
       },
       {
-        "sno": 60,
+        "sno": 61,
         "point": "Putty finish",
         "criteria": "Check smoothness, pinholes, sanding marks, ridges and surface preparation."
       },
       {
-        "sno": 61,
+        "sno": 62,
         "point": "Paint finish and shade",
         "criteria": "Check uniform coverage and shade. Identify patches, roller marks, brush marks, peeling and stains."
       },
       {
-        "sno": 62,
+        "sno": 63,
         "point": "Ceiling finish",
         "criteria": "Inspect exposed slab / ceiling finish as applicable for cracks, stains, dampness and paint defects. No false ceiling is included."
       },
       {
-        "sno": 63,
-        "point": "Service boxing \u2013 finish",
+        "sno": 64,
+        "point": "Service boxing – finish",
         "criteria": "Check boxing concealing plumbing / fire pipelines for alignment, straightness, level, cracks, dents and paint finish."
       },
       {
-        "sno": 64,
-        "point": "Service boxing \u2013 access",
+        "sno": 65,
+        "point": "Service boxing – access",
         "criteria": "Check that required service access, valves and maintenance points are not concealed or obstructed. Check access panels where provided."
       },
       {
-        "sno": 65,
+        "sno": 66,
         "point": "Floor tiles",
         "criteria": "Check every tile for cracks, chips, scratches, stains and damaged edges."
       },
       {
-        "sno": 66,
+        "sno": 67,
         "point": "Tile alignment and lippage",
         "criteria": "Check joint lines, uniform joint width, pattern and level differences between adjacent tiles."
       },
       {
-        "sno": 67,
+        "sno": 68,
         "point": "Tile hollowness",
         "criteria": "Tap tiles systematically and mark hollow-sounding areas for assessment."
       },
       {
-        "sno": 68,
+        "sno": 69,
         "point": "Skirting and grouting",
         "criteria": "Check skirting height, alignment, corner joints, grout filling, gaps and finishing."
       },
       {
-        "sno": 69,
+        "sno": 70,
         "point": "Bedroom door and hardware",
         "criteria": "Check frame and shutter condition, hinges, lock, handle, stopper, clearances and smooth operation."
       },
       {
-        "sno": 70,
+        "sno": 71,
         "point": "Window and glass",
         "criteria": "Check frame alignment, glass condition, locking, handles and opening / closing operation."
       },
       {
-        "sno": 71,
+        "sno": 72,
         "point": "Gasket / beading / silicone",
         "criteria": "Check glass beading and gasket seating, and silicone continuity and adhesion where applicable."
       },
       {
-        "sno": 72,
+        "sno": 73,
         "point": "Electrical switches and sockets",
         "criteria": "Check location, alignment, faceplate fixing and functionality."
       },
       {
-        "sno": 73,
+        "sno": 74,
         "point": "Lights and fan",
         "criteria": "Operate all installed fixtures. Check noise, vibration, fixing and functionality."
       },
       {
-        "sno": 74,
+        "sno": 75,
         "point": "AC provision, if applicable",
         "criteria": "Verify electrical point, drain outlet, sleeve and other provisions against approved drawings."
       },
       {
-        "sno": 75,
+        "sno": 76,
         "point": "Dampness and seepage",
         "criteria": "Inspect corners, ceiling, window edges and walls adjoining toilets for moisture, stains and peeling paint."
       }
@@ -415,67 +420,67 @@ window.CHECKLIST_SECTIONS = [
     "title": "KITCHEN",
     "items": [
       {
-        "sno": 76,
+        "sno": 77,
         "point": "Wall and surface finish",
         "criteria": "Check wall surfaces for cracks, dents, undulations, unfinished patches and paint defects."
       },
       {
-        "sno": 77,
+        "sno": 78,
         "point": "Wall tile / dado",
         "criteria": "Inspect only if wall tiles / dado are included in the approved scope. Check alignment, joints, cuts, cracks and hollow-sounding tiles. Mark NA if not in scope."
       },
       {
-        "sno": 78,
+        "sno": 79,
         "point": "Ceiling finish",
         "criteria": "Check exposed ceiling / slab finish for cracks, stains, dampness and paint defects. No false ceiling is included."
       },
       {
-        "sno": 79,
+        "sno": 80,
         "point": "Floor tiles",
         "criteria": "Check cracks, chips, scratches, stains, damaged edges and surface finish."
       },
       {
-        "sno": 80,
+        "sno": 81,
         "point": "Tile alignment and lippage",
         "criteria": "Check straightness of joints, uniform joint width and level difference between adjacent tiles."
       },
       {
-        "sno": 81,
+        "sno": 82,
         "point": "Tile hollowness",
         "criteria": "Tap tiles systematically and mark hollow-sounding areas for assessment."
       },
       {
-        "sno": 82,
+        "sno": 83,
         "point": "Grouting and skirting",
         "criteria": "Check grout filling, pinholes, gaps, colour variation, skirting alignment and corner finishing."
       },
       {
-        "sno": 83,
+        "sno": 84,
         "point": "Sink / plumbing point, if provided",
         "criteria": "Where fixtures are installed, check fixing, water supply, drainage, waste connection and leakage. Otherwise verify capped points as per scope."
       },
       {
-        "sno": 84,
+        "sno": 85,
         "point": "Tap / water outlet, if provided",
         "criteria": "Where installed, check fixing, operation, water flow, pressure and leakage."
       },
       {
-        "sno": 85,
+        "sno": 86,
         "point": "Plumbing connections",
         "criteria": "Check accessible inlet / outlet connections, valves and joints for leakage and proper termination."
       },
       {
-        "sno": 86,
+        "sno": 87,
         "point": "Electrical points",
         "criteria": "Check switchboards, sockets and designated appliance points for location, secure fixing and functionality."
       },
       {
-        "sno": 87,
+        "sno": 88,
         "point": "Paint finish",
         "criteria": "Check wall and ceiling paint for uniformity, patches, peeling, stains and unfinished areas."
       },
       {
-        "sno": 88,
+        "sno": 89,
         "point": "Scope confirmation",
         "criteria": "Confirm no wardrobe, kitchen granite / countertop, modular kitchen or interior works are expected under this handover scope. Do not raise these as snags unless specifically included in approved scope."
       }
@@ -487,87 +492,87 @@ window.CHECKLIST_SECTIONS = [
     "title": "MASTER TOILET",
     "items": [
       {
-        "sno": 89,
+        "sno": 90,
         "point": "Wall tile alignment",
         "criteria": "Check vertical and horizontal alignment, joint width, tile pattern, cuts and corner finishing."
       },
       {
-        "sno": 90,
+        "sno": 91,
         "point": "Floor tile alignment and slope",
         "criteria": "Check floor levels and slope towards floor trap. Confirm no reverse slope or local depressions."
       },
       {
-        "sno": 91,
+        "sno": 92,
         "point": "Tile condition",
         "criteria": "Inspect wall and floor tiles for cracks, chips, broken corners, scratches and surface defects."
       },
       {
-        "sno": 92,
+        "sno": 93,
         "point": "Tile hollowness",
         "criteria": "Tap tiles systematically and mark hollow-sounding areas for assessment."
       },
       {
-        "sno": 93,
+        "sno": 94,
         "point": "Grouting and joints",
         "criteria": "Check complete grout filling, uniform colour, pinholes, gaps and joints around fittings."
       },
       {
-        "sno": 94,
+        "sno": 95,
         "point": "Water flow / stagnation test",
         "criteria": "Pour water across the floor, including corners and shower area. Confirm drainage towards floor trap and identify unacceptable water pockets."
       },
       {
-        "sno": 95,
+        "sno": 96,
         "point": "Floor trap and drainage",
         "criteria": "Check trap fixing, grate level, cleanliness, water flow and blockage."
       },
       {
-        "sno": 96,
+        "sno": 97,
         "point": "WC fixing and flushing",
         "criteria": "Check stability, alignment, sealing, flushing, refill operation and leakage at connections."
       },
       {
-        "sno": 97,
+        "sno": 98,
         "point": "Wash basin and drainage",
         "criteria": "Check basin level and fixing, waste coupling, bottle trap, drainage and leakage."
       },
       {
-        "sno": 98,
+        "sno": 99,
         "point": "Health faucet / angle valve",
         "criteria": "Check secure fixing, accessibility, water pressure, operation and leakage."
       },
       {
-        "sno": 99,
+        "sno": 100,
         "point": "Shower mixer / CP fittings",
         "criteria": "Check alignment, secure fixing, hot / cold operation where provided, water pressure and leakage."
       },
       {
-        "sno": 100,
+        "sno": 101,
         "point": "Silicone sealing",
         "criteria": "Check sealant around sanitary fixtures and other specified junctions for continuity, adhesion and neat finishing."
       },
       {
-        "sno": 101,
+        "sno": 102,
         "point": "Mirror and accessories",
         "criteria": "Check mirror and specified accessories for completeness, alignment, secure fixing, scratches and damage."
       },
       {
-        "sno": 102,
+        "sno": 103,
         "point": "Exhaust fan",
         "criteria": "Check operation, noise, fixing and airflow."
       },
       {
-        "sno": 103,
+        "sno": 104,
         "point": "Toilet grid ceiling",
         "criteria": "Check grid ceiling level, alignment, straightness, tile / panel condition, cut-outs and perimeter finishing. Check that access to services is maintained."
       },
       {
-        "sno": 104,
+        "sno": 105,
         "point": "Toilet grid ceiling access",
         "criteria": "Check access panels / removable panels, where provided, for accessibility to concealed services and maintenance points."
       },
       {
-        "sno": 105,
+        "sno": 106,
         "point": "Leakage / seepage",
         "criteria": "Inspect adjoining walls, ceiling below, service shaft and surrounding areas for dampness, water stains and leakage."
       }
@@ -576,90 +581,172 @@ window.CHECKLIST_SECTIONS = [
   {
     "id": "sec-8",
     "number": 8,
-    "title": "COMMON TOILET",
+    "title": "CHILDREN TOILET / Common toilet",
     "items": [
       {
-        "sno": 106,
+        "sno": 107,
         "point": "Wall tile alignment",
         "criteria": "Check vertical and horizontal alignment, joint width, tile pattern, cuts and corner finishing."
       },
       {
-        "sno": 107,
+        "sno": 108,
         "point": "Floor tile alignment and slope",
         "criteria": "Check floor levels and slope towards floor trap. Confirm no reverse slope or local depressions."
       },
       {
-        "sno": 108,
+        "sno": 109,
         "point": "Tile condition",
         "criteria": "Inspect wall and floor tiles for cracks, chips, broken corners, scratches and surface defects."
       },
       {
-        "sno": 109,
+        "sno": 110,
         "point": "Tile hollowness",
         "criteria": "Tap tiles systematically and mark hollow-sounding areas for assessment."
       },
       {
-        "sno": 110,
+        "sno": 111,
         "point": "Grouting and joints",
         "criteria": "Check complete grout filling, uniform colour, pinholes, gaps and joints around fittings."
       },
       {
-        "sno": 111,
+        "sno": 112,
         "point": "Water flow / stagnation test",
         "criteria": "Pour water across the floor, including corners and shower area. Confirm drainage towards floor trap and identify unacceptable water pockets."
       },
       {
-        "sno": 112,
+        "sno": 113,
         "point": "Floor trap and drainage",
         "criteria": "Check trap fixing, grate level, cleanliness, water flow and blockage."
       },
       {
-        "sno": 113,
+        "sno": 114,
         "point": "WC fixing and flushing",
         "criteria": "Check stability, alignment, sealing, flushing, refill operation and leakage at connections."
       },
       {
-        "sno": 114,
+        "sno": 115,
         "point": "Wash basin and drainage",
         "criteria": "Check basin level and fixing, waste coupling, bottle trap, drainage and leakage."
       },
       {
-        "sno": 115,
+        "sno": 116,
         "point": "Health faucet / angle valve",
         "criteria": "Check secure fixing, accessibility, water pressure, operation and leakage."
       },
       {
-        "sno": 116,
+        "sno": 117,
         "point": "Shower mixer / CP fittings",
         "criteria": "Check alignment, secure fixing, hot / cold operation where provided, water pressure and leakage."
       },
       {
-        "sno": 117,
+        "sno": 118,
         "point": "Silicone sealing",
         "criteria": "Check sealant around sanitary fixtures and other specified junctions for continuity, adhesion and neat finishing."
       },
       {
-        "sno": 118,
+        "sno": 119,
         "point": "Mirror and accessories",
         "criteria": "Check mirror and specified accessories for completeness, alignment, secure fixing, scratches and damage."
       },
       {
-        "sno": 119,
+        "sno": 120,
         "point": "Exhaust fan, if provided",
         "criteria": "Check operation, noise, fixing and airflow."
       },
       {
-        "sno": 120,
+        "sno": 121,
         "point": "Toilet grid ceiling",
         "criteria": "Check grid ceiling level, alignment, straightness, panel condition, cut-outs and perimeter finishing."
       },
       {
-        "sno": 121,
+        "sno": 122,
         "point": "Toilet grid ceiling access",
         "criteria": "Check access panels / removable panels, where provided, for accessibility to concealed services and maintenance points."
       },
       {
-        "sno": 122,
+        "sno": 123,
+        "point": "Leakage / seepage",
+        "criteria": "Inspect adjoining walls, ceiling below, service shaft and surrounding areas for dampness, water stains and leakage."
+      }
+    ]
+  },
+  {
+    "id": "sec-guest-toilet",
+    "number": 9,
+    "title": "GUEST BED ROOM TOILET",
+    "items": [
+      {
+        "sno": 124,
+        "point": "Wall tile alignment",
+        "criteria": "Check vertical and horizontal alignment, joint width, tile pattern, cuts and corner finishing."
+      },
+      {
+        "sno": 125,
+        "point": "Floor tile alignment and slope",
+        "criteria": "Check floor levels and slope towards floor trap. Confirm no reverse slope or local depressions."
+      },
+      {
+        "sno": 126,
+        "point": "Tile condition",
+        "criteria": "Inspect wall and floor tiles for cracks, chips, broken corners, scratches and surface defects."
+      },
+      {
+        "sno": 127,
+        "point": "Tile hollowness",
+        "criteria": "Tap tiles systematically and mark hollow-sounding areas for assessment."
+      },
+      {
+        "sno": 128,
+        "point": "Grouting and joints",
+        "criteria": "Check complete grout filling, uniform colour, pinholes, gaps and joints around fittings."
+      },
+      {
+        "sno": 129,
+        "point": "Water flow / stagnation test",
+        "criteria": "Pour water across the floor, including corners and shower area. Confirm drainage towards floor trap and identify unacceptable water pockets."
+      },
+      {
+        "sno": 130,
+        "point": "Floor trap and drainage",
+        "criteria": "Check trap fixing, grate level, cleanliness, water flow and blockage."
+      },
+      {
+        "sno": 131,
+        "point": "WC fixing and flushing",
+        "criteria": "Check stability, alignment, sealing, flushing, refill operation and leakage at connections."
+      },
+      {
+        "sno": 132,
+        "point": "Wash basin and drainage",
+        "criteria": "Check basin level and fixing, waste coupling, bottle trap, drainage and leakage."
+      },
+      {
+        "sno": 133,
+        "point": "Health faucet / angle valve",
+        "criteria": "Check secure fixing, accessibility, water pressure, operation and leakage."
+      },
+      {
+        "sno": 134,
+        "point": "Shower mixer / CP fittings",
+        "criteria": "Check alignment, secure fixing, hot / cold operation where provided, water pressure and leakage."
+      },
+      {
+        "sno": 135,
+        "point": "Silicone sealing",
+        "criteria": "Check sealant around sanitary fixtures and other specified junctions for continuity, adhesion and neat finishing."
+      },
+      {
+        "sno": 136,
+        "point": "Toilet grid ceiling",
+        "criteria": "Check grid ceiling level, alignment, straightness, panel condition, cut-outs and perimeter finishing."
+      },
+      {
+        "sno": 137,
+        "point": "Toilet grid ceiling access",
+        "criteria": "Check access panels / removable panels, where provided, for accessibility to concealed services and maintenance points."
+      },
+      {
+        "sno": 138,
         "point": "Leakage / seepage",
         "criteria": "Inspect adjoining walls, ceiling below, service shaft and surrounding areas for dampness, water stains and leakage."
       }
@@ -667,86 +754,91 @@ window.CHECKLIST_SECTIONS = [
   },
   {
     "id": "sec-9",
-    "number": 9,
+    "number": 10,
     "title": "BALCONY",
     "items": [
       {
-        "sno": 123,
+        "sno": 139,
         "point": "Balcony floor tiles",
         "criteria": "Inspect tiles for cracks, chips, scratches, stains, damaged edges and finish."
       },
       {
-        "sno": 124,
+        "sno": 140,
         "point": "Tile alignment and lippage",
         "criteria": "Check joint straightness, uniform joint width and level differences between adjacent tiles."
       },
       {
-        "sno": 125,
+        "sno": 141,
         "point": "Tile hollowness",
         "criteria": "Tap tiles systematically and mark hollow-sounding areas for assessment."
       },
       {
-        "sno": 126,
+        "sno": 142,
         "point": "Floor slope and drainage",
         "criteria": "Check slope towards the designated drain outlet and ensure the outlet is not blocked."
       },
       {
-        "sno": 127,
+        "sno": 143,
         "point": "Water stagnation",
         "criteria": "Conduct water flow test and identify water pockets after drainage."
       },
       {
-        "sno": 128,
+        "sno": 144,
         "point": "Aluminium railing alignment",
         "criteria": "Check overall railing line, level, verticality, panel alignment and uniform appearance."
       },
       {
-        "sno": 129,
+        "sno": 145,
         "point": "Glass panels",
         "criteria": "Check glass for cracks, chips, scratches, edge damage, stains and visible defects."
       },
       {
-        "sno": 130,
+        "sno": 146,
         "point": "Glass fixing and support",
         "criteria": "Check that glass panels are properly seated and retained in the approved fixing system. Verify fittings are complete and secure."
       },
       {
-        "sno": 131,
+        "sno": 147,
         "point": "Railing anchorage and stability",
         "criteria": "Visually inspect base channels, brackets, clamps, fasteners and anchorage for completeness, damage or looseness. Any stability / load test must follow approved procedure by authorized personnel."
       },
       {
-        "sno": 132,
+        "sno": 148,
         "point": "Aluminium profile finish",
         "criteria": "Check profiles for dents, scratches, coating damage, corrosion and poor joint finishing."
       },
       {
-        "sno": 133,
+        "sno": 149,
         "point": "Railing joints and sealant",
         "criteria": "Check joints, gaskets and sealant for continuity, gaps, damage and water ingress paths."
       },
       {
-        "sno": 134,
+        "sno": 150,
+        "point": "Granite Cladding",
+        "criteria": "Check granite coping for alignment level ,firm fixing ,cracks,chips edge damage and joint gaps"
+      },
+      {
+        "sno": 151,
         "point": "External wall paint",
         "criteria": "Check cracks, patches, peeling, stains and uniform finish."
       },
       {
-        "sno": 135,
+        "sno": 152,
         "point": "Sliding door operation",
         "criteria": "Check smooth sliding, rollers, locking, handle and frame alignment."
       },
       {
-        "sno": 136,
+        "sno": 153,
         "point": "Sliding door sealing",
         "criteria": "Check gaskets, brush seals and silicone around frame for continuity and damage."
       },
       {
-        "sno": 137,
+        "sno": 154,
         "point": "Leakage / seepage",
         "criteria": "Inspect balcony-to-room junction, threshold, slab edge and adjoining internal wall for water ingress."
       },
       {
-        "sno": 138,
+        "sno": 155,
         "point": "Shaft covering",
         "criteria": "Check proper covering with V Board ensuring secure fixing proper alignment neat joint finishing and no visible gaps or damages"
       }
@@ -754,128 +846,133 @@ window.CHECKLIST_SECTIONS = [
   },
   {
     "id": "sec-10",
-    "number": 10,
+    "number": 11,
     "title": "UTILITY AREA",
     "items": [
       {
-        "sno": 139,
+        "sno": 156,
         "point": "Floor tiles and slope",
         "criteria": "Check cracks, chips, scratches, alignment, lippage and slope towards drain."
       },
       {
-        "sno": 140,
+        "sno": 157,
         "point": "Drain outlet",
         "criteria": "Check outlet fixing, grate, blockage and free flow of water."
       },
       {
-        "sno": 141,
+        "sno": 158,
         "point": "Washing machine inlet / outlet",
         "criteria": "Check inlet valve, outlet connection, accessibility, termination and leakage."
       },
       {
-        "sno": 142,
+        "sno": 159,
         "point": "Utility sink, if provided",
         "criteria": "Check level, fixing, waste coupling, drainage and leakage."
       },
       {
-        "sno": 143,
+        "sno": 160,
         "point": "Plumbing connections",
         "criteria": "Check accessible pipes, valves, joints and water supply for leakage and proper support."
       },
       {
-        "sno": 144,
+        "sno": 161,
         "point": "Electrical points",
         "criteria": "Check location, fixing, faceplate condition and functionality."
       },
       {
-        "sno": 145,
+        "sno": 162,
         "point": "Wall and ceiling finish",
         "criteria": "Check paint / tile finish, cracks, stains, dampness and incomplete work."
       },
       {
-        "sno": 146,
+        "sno": 163,
         "point": "Service boxing, if present",
         "criteria": "Check boxing alignment, finish and access to valves / service points."
       },
       {
-        "sno": 147,
+        "sno": 164,
         "point": "Utility Railing",
         "criteria": "Check grill frame and members for secure anchorage firm fixingsound welds corrosion damaged paint sharp edges and unsafe gaps verify the grill is stable and properly finished"
       },
       {
-        "sno": 148,
+        "sno": 165,
         "point": "Shaft covering",
         "criteria": "Check proper covering with V Board ensuring secure fixing proper alignment neat joint finishing and no visible gaps or damages"
+      },
+      {
+        "sno": 166,
+        "point": "Granite Cladding",
+        "criteria": "Check granite coping for alignment level ,firm fixing ,cracks,chips edge damage and joint gaps"
       }
     ]
   },
   {
     "id": "sec-11",
-    "number": 11,
+    "number": 12,
     "title": "FLAT-WIDE ELECTRICAL / MEP",
     "items": [
       {
-        "sno": 149,
+        "sno": 167,
         "point": "Switches and sockets",
         "criteria": "Operate all points and check secure fixing, faceplate condition and correct functioning."
       },
       {
-        "sno": 150,
+        "sno": 168,
         "point": "Lights and fans",
         "criteria": "Operate all installed fixtures and check noise, vibration, loose fixing and functionality."
       },
       {
-        "sno": 151,
+        "sno": 169,
         "point": "Distribution board labelling",
         "criteria": "Verify circuit labels are legible and correspond to the circuits served."
       },
       {
-        "sno": 152,
+        "sno": 170,
         "point": "MCB / RCCB testing",
         "criteria": "Verify operation and prescribed trip testing by authorized electrical personnel using the approved test method."
       },
       {
-        "sno": 153,
+        "sno": 171,
         "point": "Earthing records",
         "criteria": "Verify earthing continuity and earth resistance test records as required by project specifications."
       },
       {
-        "sno": 154,
+        "sno": 172,
         "point": "Intercom and doorbell",
         "criteria": "Check calling, communication, audio clarity, doorbell sound and operation."
       },
       {
-        "sno": 155,
+        "sno": 173,
         "point": "TV / data points",
         "criteria": "Check outlet availability, faceplate fixing, termination and connectivity where applicable."
       },
       {
-        "sno": 156,
+        "sno": 174,
         "point": "Wiring and junction boxes",
         "criteria": "Ensure no exposed conductors, loose connections, damaged cables or uncovered junction boxes."
       },
       {
-        "sno": 157,
+        "sno": 175,
         "point": "Water pressure and supply",
         "criteria": "Check water flow at all designated outlets and verify pressure against project requirements."
       },
       {
-        "sno": 158,
+        "sno": 176,
         "point": "Plumbing leakage",
         "criteria": "Inspect accessible valves, joints, connections and pipe terminations for leakage."
       },
       {
-        "sno": 159,
+        "sno": 177,
         "point": "Drainage function",
         "criteria": "Check drainage at all sinks, basins, floor traps and utility outlets for free flow and blockage."
       },
       {
-        "sno": 160,
+        "sno": 178,
         "point": "Service boxing and access",
         "criteria": "Verify plumbing / fire pipeline boxing does not obstruct valves, fire services, access panels or maintenance requirements."
       },
       {
-        "sno": 161,
+        "sno": 179,
         "point": "Fire services within flat, if applicable",
         "criteria": "Check only the fire-service provisions included in the approved flat scope; verify visible fittings, identification and access are not obstructed."
       }
@@ -883,56 +980,56 @@ window.CHECKLIST_SECTIONS = [
   },
   {
     "id": "sec-12",
-    "number": 12,
+    "number": 13,
     "title": "FINAL CLEANING AND HANDOVER PRESENTATION",
     "items": [
       {
-        "sno": 162,
+        "sno": 180,
         "point": "Floor and skirting cleaning",
         "criteria": "Remove dust, cement residue, grout stains and other construction residue without damaging finishes."
       },
       {
-        "sno": 163,
+        "sno": 181,
         "point": "Wall and paint cleaning",
         "criteria": "Remove removable stains and marks without damaging paint or leaving patches."
       },
       {
-        "sno": 164,
+        "sno": 182,
         "point": "Doors and frames",
         "criteria": "Clean shutters, frames, hardware and edges; remove adhesive, stickers and dust where applicable."
       },
       {
-        "sno": 165,
+        "sno": 183,
         "point": "Windows and glass",
         "criteria": "Clean glass, aluminium profiles, tracks, corners and hardware. Ensure no cleaning scratches or residue."
       },
       {
-        "sno": 166,
+        "sno": 184,
         "point": "Sanitary fixtures",
         "criteria": "Clean WC, wash basin, traps and other installed sanitary fixtures; remove debris and stains."
       },
       {
-        "sno": 167,
+        "sno": 185,
         "point": "CP fittings",
         "criteria": "Clean taps, mixers, health faucets and accessories without scratching or damaging the finish."
       },
       {
-        "sno": 168,
+        "sno": 186,
         "point": "Toilet grid ceiling",
         "criteria": "Ensure grid ceiling panels and visible framework are clean, properly seated and free from stains."
       },
       {
-        "sno": 169,
+        "sno": 187,
         "point": "Service boxing",
         "criteria": "Ensure boxing surfaces are clean, finished and free from paint stains, dust and debris."
       },
       {
-        "sno": 170,
+        "sno": 188,
         "point": "Construction debris",
         "criteria": "Remove packing material, leftover materials, waste and debris from all rooms and service areas."
       },
       {
-        "sno": 171,
+        "sno": 189,
         "point": "Final flat presentation",
         "criteria": "Confirm all in-scope works are complete, clean and ready for customer / handover inspection."
       }

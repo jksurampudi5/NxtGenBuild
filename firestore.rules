@@ -19,9 +19,9 @@ rules_version = '2';
 //   - lastActiveAt: timestamp (required, must equal request.time on both create and update)
 //   - loginCount: int (required, >= 0)
 //   - pdfExportCount: int (required, >= 0)
-//   - answeredCount: int (optional, >= 0 && <= 171)
-//   - completedRoomsCount: int (optional, >= 0 && <= 12)
-//   - nokCount: int (optional, >= 0 && <= 171)
+//   - answeredCount: int (optional, >= 0 && <= 189)
+//   - completedRoomsCount: int (optional, >= 0 && <= 13)
+//   - nokCount: int (optional, >= 0 && <= 189)
 //   - lastEvent: string (optional, <= 64 chars)
 //   - appVersion: string (optional, <= 32 chars)
 //
@@ -168,9 +168,9 @@ service cloud.firestore {
         data.loginCount >= 0 &&
         data.pdfExportCount is int &&
         data.pdfExportCount >= 0 &&
-        isValidOptionalIntRange(data, 'answeredCount', 0, 171) &&
-        isValidOptionalIntRange(data, 'completedRoomsCount', 0, 12) &&
-        isValidOptionalIntRange(data, 'nokCount', 0, 171) &&
+        isValidOptionalIntRange(data, 'answeredCount', 0, 189) &&
+        isValidOptionalIntRange(data, 'completedRoomsCount', 0, 13) &&
+        isValidOptionalIntRange(data, 'nokCount', 0, 189) &&
         isValidOptionalString(data, 'lastEvent', 64) &&
         isValidOptionalString(data, 'appVersion', 32);
     }
